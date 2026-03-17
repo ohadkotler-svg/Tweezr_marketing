@@ -1,0 +1,2588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tweezr</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a2a2a;
+      --bg-slide: #0d3333;
+      --bg-darker: #082222;
+      --text-primary: #ffffff;
+      --text-secondary: #b8d4d4;
+      --accent-mint: #4eedc4;
+      --accent-cyan: #5df5d0;
+      --accent-glow: rgba(78, 237, 196, 0.3);
+      --border-accent: rgba(78, 237, 196, 0.3);
+      
+      /* Timeline stage colors */
+      --stage-initial: #6b7280;
+      --stage-poc: #f59e0b;
+      --stage-pilot: #3b82f6;
+      --stage-commercial: #8b5cf6;
+      --stage-ongoing: #10b981;
+    }
+    
+    @page {
+      size: 297mm 210mm landscape;
+      margin: 0;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.5;
+      font-size: 16px;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    
+    /* ============ SLIDE LAYOUT ============ */
+    .slide {
+      width: 297mm;
+      height: 210mm;
+      background: linear-gradient(135deg, var(--bg-slide) 0%, var(--bg-darker) 100%);
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      page-break-inside: avoid;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .slide:last-child {
+      page-break-after: auto;
+    }
+    
+    /* Left accent bar */
+    .slide::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--accent-mint) 0%, transparent 100%);
+    }
+    
+    /* ============ CONTENT ============ */
+    .slide-content {
+      flex: 1;
+      padding: 48px 56px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* ============ TYPOGRAPHY ============ */
+    h1 {
+      font-size: 42px;
+      font-weight: 600;
+      color: var(--accent-mint);
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+    
+    h2 {
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--accent-mint);
+      margin-bottom: 28px;
+      letter-spacing: -0.5px;
+    }
+    
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 24px;
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+    }
+    
+    p {
+      font-size: 17px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      max-width: 900px;
+    }
+    
+    strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    
+    em {
+      font-style: italic;
+      color: var(--accent-mint);
+    }
+    
+    /* ============ BLOCKQUOTES ============ */
+    blockquote {
+      font-size: 20px;
+      color: var(--accent-mint);
+      margin: 16px 0;
+      padding: 0;
+      font-weight: 500;
+      font-style: normal;
+      max-width: 700px;
+      line-height: 1.4;
+    }
+    
+    blockquote strong {
+      color: var(--accent-cyan);
+    }
+
+    /* ============ CUSTOM COMPONENTS (Competitive) ============ */
+    .synthesis-box {
+      background: rgba(78, 237, 196, 0.08);
+      border: 1px solid var(--border-accent);
+      border-radius: 8px;
+      padding: 28px 36px;
+      margin: 28px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .synthesis-box > div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .synthesis-box h3 {
+      font-size: 15px;
+      margin-top: 0;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      line-height: 1.3;
+    }
+
+    .synthesis-box p {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .synthesis-box ul {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 0;
+    }
+
+    .synthesis-box li {
+      margin-bottom: 8px;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .synthesis-box li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent-mint);
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .synthesis-box strong {
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .qa-section {
+      margin: 18px 0;
+    }
+
+    .qa-section h3 {
+      font-size: 17px;
+      color: var(--text-primary);
+      margin-bottom: 13px;
+      margin-top: 26px;
+      padding: 10px 14px;
+      background: rgba(78, 237, 196, 0.1);
+      border-left: 4px solid var(--accent-mint);
+      border-radius: 4px;
+    }
+
+    .qa-section h3:first-of-type {
+      margin-top: 0;
+    }
+
+    /* Tweezr is left column and slightly wider */
+    .qa-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 0.9fr;
+      gap: 13px;
+      margin-bottom: 18px;
+    }
+
+    .qa-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-height: 145px;
+    }
+
+    .qa-box.highlight {
+      background: rgba(78, 237, 196, 0.08);
+      border: 2px solid var(--accent-mint);
+      box-shadow: none;
+    }
+
+    .qa-tool {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-secondary);
+      padding-bottom: 7px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .qa-box.highlight .qa-tool {
+      color: var(--accent-mint);
+      border-bottom-color: var(--accent-mint);
+      font-size: 13px;
+    }
+
+    .qa-response {
+      flex: 1;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .qa-response.generic, .qa-response.vague {
+      font-style: italic;
+      opacity: 0.7;
+    }
+
+    .qa-response.specific {
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    .qa-response.specific strong {
+      color: var(--accent-mint);
+      display: block;
+      margin-bottom: 4px;
+      margin-top: 7px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .qa-response code {
+      background: rgba(0, 0, 0, 0.5);
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 11px;
+      color: var(--accent-cyan);
+      border: 1px solid rgba(78, 237, 196, 0.3);
+      white-space: nowrap;
+      opacity: 0.95;
+    }
+
+    .qa-response p {
+      margin-bottom: 4px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .qa-verdict {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 6px 9px;
+      border-radius: 4px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .qa-verdict.fail {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .qa-verdict.pass {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--accent-mint);
+      border: 1px solid var(--accent-mint);
+    }
+
+    @media print {
+      .qa-box.highlight {
+        background: transparent;
+        border: 2px solid var(--accent-mint);
+        box-shadow: none;
+      }
+
+      .qa-response code {
+        background: #e8f5f1 !important;
+        color: #0a5a4a !important;
+        border: 1px solid #4eedc4 !important;
+        opacity: 1 !important;
+        font-weight: 600 !important;
+        padding: 2px 6px !important;
+      }
+
+      .qa-response.specific strong {
+        color: #0a5a4a !important;
+      }
+    }
+    
+    /* ============ LISTS WITH DIAMOND BULLETS ============ */
+    .diamond-list {
+      list-style: none;
+      margin: 14px 0;
+      padding: 0;
+      position: relative;
+    }
+    
+    /* Vertical connector line removed for cleaner cross-platform rendering */
+    
+    .diamond-list li {
+      display: block;
+      margin-bottom: 14px;
+      padding-left: 24px;
+      position: relative;
+    }
+    
+    .diamond-list li::marker {
+      content: none;
+    }
+    
+    .diamond-list li .li-content::before {
+      content: '•';
+      color: var(--accent-mint);
+      font-size: 18px;
+      position: absolute;
+      left: 0;
+      top: -2px;
+    }
+    
+    .li-content {
+      font-size: 16px;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+    
+    /* ============ TABLES ============ */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 13px;
+    }
+    
+    th, td {
+      padding: 10px 12px;
+      line-height: 1.5;
+    }
+    
+    /* Timeline tables with many columns */
+    table:has(td.cell-initial), 
+    table:has(td.cell-poc),
+    table:has(td.cell-pilot),
+    table:has(td.cell-empty) {
+      font-size: 13px;
+    }
+    
+    table:has(td.cell-initial) th,
+    table:has(td.cell-poc) th,
+    table:has(td.cell-pilot) th,
+    table:has(td.cell-empty) th {
+      font-size: 12px;
+      padding: 8px 5px;
+    }
+    
+    table:has(td.cell-initial) td,
+    table:has(td.cell-poc) td,
+    table:has(td.cell-pilot) td,
+    table:has(td.cell-empty) td {
+      padding: 8px 5px;
+    }
+    
+    table:has(td.cell-initial) td,
+    table:has(td.cell-poc) td,
+    table:has(td.cell-pilot) td,
+    table:has(td.cell-empty) td {
+      padding: 8px 4px;
+      min-width: 32px;
+    }
+    
+    table:has(td.cell-initial) td:first-child,
+    table:has(td.cell-poc) td:first-child,
+    table:has(td.cell-pilot) td:first-child,
+    table:has(td.cell-empty) td:first-child {
+      min-width: 90px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    
+    table:has(td.cell-initial) td:last-child,
+    table:has(td.cell-poc) td:last-child,
+    table:has(td.cell-pilot) td:last-child {
+      min-width: 110px;
+      text-align: left;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    
+    th {
+      background: rgba(78, 237, 196, 0.1);
+      color: var(--text-primary);
+      font-weight: 600;
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 2px solid var(--accent-mint);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    td {
+      padding: 10px 12px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid rgba(78, 237, 196, 0.15);
+    }
+    
+    tr:hover td {
+      background: rgba(78, 237, 196, 0.05);
+    }
+    
+    /* Timeline colored cells */
+    .cell-initial { background: var(--stage-initial) !important; color: white !important; }
+    .cell-poc { background: var(--stage-poc) !important; color: white !important; }
+    .cell-pilot { background: var(--stage-pilot) !important; color: white !important; }
+    .cell-commercial { background: var(--stage-commercial) !important; color: white !important; }
+    .cell-ongoing { background: var(--stage-ongoing) !important; color: white !important; }
+    .cell-empty { background: transparent !important; }
+    
+    /* ============ FINANCE LAYOUT ============ */
+    .finance-layout {
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+    }
+    
+    .finance-left {
+      flex: 1.2;
+    }
+    
+    .finance-right {
+      flex: 0.8;
+      background: rgba(78, 237, 196, 0.05);
+      border: 1px solid rgba(78, 237, 196, 0.2);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    
+    .finance-right h3 {
+      margin-top: 0;
+      font-size: 14px;
+      color: var(--accent-mint);
+    }
+    
+    .runway-widget {
+      background: linear-gradient(135deg, rgba(78, 237, 196, 0.15) 0%, rgba(78, 237, 196, 0.03) 100%);
+      border: 2px solid var(--accent-mint);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    
+    .runway-widget h3 {
+      margin: 0 0 8px 0;
+      font-size: 13px;
+      color: var(--accent-mint);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .runway-asof {
+      font-size: 10px;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+    
+    .runway-content {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 4px;
+    }
+    
+    .runway-number {
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--accent-mint);
+      line-height: 1;
+    }
+    
+    .runway-unit {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    
+    .runway-end {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(78, 237, 196, 0.2);
+      font-size: 12px;
+    }
+    
+    .end-label {
+      color: var(--text-secondary);
+    }
+    
+    .end-date {
+      color: var(--text-primary);
+      font-weight: 600;
+      margin-left: 4px;
+    }
+    
+    .finance-right ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+    
+    .finance-right li {
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    
+    /* ============ CHARTS ============ */
+    .chart-container {
+      margin: 16px 0;
+    }
+    
+    .burn-chart {
+      width: 100%;
+      max-width: 550px;
+      height: auto;
+    }
+    
+    .chart-legend {
+      display: flex;
+      gap: 24px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+    }
+    
+    .legend-color {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+    }
+    
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    
+    .chart-footnote {
+      font-size: 10px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      font-style: italic;
+      opacity: 0.8;
+    }
+    
+    .stage-initial { background: var(--stage-initial); }
+    .stage-poc { background: var(--stage-poc); }
+    .stage-pilot { background: var(--stage-pilot); }
+    .stage-commercial { background: var(--stage-commercial); }
+    .stage-ongoing { background: var(--stage-ongoing); }
+    
+    .timeline-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 16px;
+      font-size: 12px;
+    }
+    
+    .timeline-legend-inline {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    
+    .leg-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    
+    .leg-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+    }
+    
+    /* ============ TEAM LAYOUT ============ */
+    .team-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 50px;
+      margin-top: 20px;
+      align-items: start;
+    }
+    
+    .team-chart {
+      padding-right: 20px;
+    }
+    
+    .team-chart h3 {
+      font-size: 15px;
+      margin-bottom: 20px;
+      color: var(--text-secondary);
+    }
+    
+    /* Vertical bar chart (columns left to right, bars aligned to bottom) */
+    .hc-chart-v {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 220px;
+      padding-bottom: 5px;
+    }
+    
+    .hc-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      height: 100%;
+      min-width: 45px;
+    }
+    
+    .hc-total-top {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    
+    .hc-bar-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      width: 100%;
+    }
+    
+    .hc-bar-v {
+      width: 100%;
+      max-width: 45px;
+      display: flex;
+      flex-direction: column;
+      border-radius: 4px 4px 0 0;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+    
+    .hc-contractors-v {
+      background: transparent;
+      border: 2px dashed #9E9E9E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: #9E9E9E;
+      min-height: 18px;
+      border-radius: 4px 4px 0 0;
+      margin-bottom: -1px;
+    }
+    
+    .hc-rd-v {
+      background: #2196F3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: white;
+      min-height: 22px;
+    }
+    
+    .hc-gtm-v {
+      background: #4CAF50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: white;
+      min-height: 18px;
+    }
+    
+    .hc-label-v {
+      font-size: 9px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    
+    .hc-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-top: 16px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    
+    .hc-legend .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 4px;
+    }
+    
+    .hc-legend .dot.rd { background: #2196F3; }
+    .hc-legend .dot.gtm { background: #4CAF50; }
+    .hc-legend .dot.contractors { background: transparent; border: 2px dashed #9E9E9E; }
+    .hc-legend .dot.forecast { background: rgba(255,255,255,0.35); }
+    
+    .fc-badge {
+      display: inline-block;
+      font-size: 7px;
+      font-weight: 700;
+      color: #aaa;
+      background: rgba(255,255,255,0.15);
+      padding: 1px 3px;
+      border-radius: 2px;
+      margin-left: 2px;
+      vertical-align: middle;
+    }
+    
+    /* Team summary stats */
+    .roster-summary {
+      background: rgba(78, 237, 196, 0.08) !important;
+      border: 1px solid rgba(78, 237, 196, 0.25) !important;
+    }
+    
+    .summary-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 16px;
+    }
+    
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+    
+    .stat-label {
+      color: var(--text-secondary);
+    }
+    
+    .stat-value {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .stat-total {
+      grid-column: span 2;
+      border-top: 1px solid rgba(78, 237, 196, 0.2);
+      padding-top: 6px;
+      margin-top: 4px;
+    }
+    
+    .stat-total .stat-value {
+      color: var(--accent-mint);
+    }
+    
+    .team-roster {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: rgba(78, 237, 196, 0.03);
+      border: 1px solid rgba(78, 237, 196, 0.15);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    
+    .roster-section h4 {
+      font-size: 13px;
+      margin-bottom: 8px;
+      color: var(--accent-primary);
+      border-bottom: 1px solid rgba(78, 237, 196, 0.2);
+      padding-bottom: 4px;
+    }
+    
+    .roster-names {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 16px;
+    }
+    
+    .roster-names span {
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+    
+    .roster-names em {
+      color: var(--text-secondary);
+      font-style: normal;
+      margin-left: 4px;
+    }
+    
+    .roster-names small {
+      color: var(--accent-primary);
+      font-size: 10px;
+      margin-left: 4px;
+    }
+    
+    .roster-names.contractors span {
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+    
+    /* ============ TWEEZR COLUMN HIGHLIGHT ============ */
+    .competitive-table .tweezr-col {
+      background: rgba(78, 237, 196, 0.15) !important;
+      border-left: 2px solid var(--accent-primary) !important;
+      border-right: 2px solid var(--accent-primary) !important;
+    }
+    
+    .competitive-table th.tweezr-col {
+      background: rgba(78, 237, 196, 0.3) !important;
+      color: var(--accent-primary) !important;
+      font-weight: 700;
+    }
+    
+    .competitive-table tr:last-child .tweezr-col {
+      border-bottom: 2px solid var(--accent-primary) !important;
+    }
+    
+    .table-separator td {
+      height: 12px !important;
+      padding: 0 !important;
+      background: rgba(128, 128, 128, 0.3) !important;
+      border: none !important;
+    }
+    
+    /* ============ FUNNEL PYRAMID ============ */
+    .funnel-pyramid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin: 20px 0;
+    }
+    
+    .funnel-stage {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    
+    .funnel-stage.stage-closed-won {
+      background: rgba(78, 237, 196, 0.9);
+      color: #1a2f2f;
+    }
+    
+    .funnel-stage.stage-commercial {
+      background: rgba(78, 237, 196, 0.7);
+      color: #1a2f2f;
+    }
+    
+    .funnel-stage.stage-pilot {
+      background: rgba(78, 237, 196, 0.5);
+      color: white;
+    }
+    
+    .funnel-stage.stage-evaluation {
+      background: rgba(78, 237, 196, 0.35);
+      color: white;
+    }
+    
+    .funnel-stage.stage-early {
+      background: rgba(78, 237, 196, 0.2);
+      color: white;
+    }
+    
+    .funnel-stage.stage-lost {
+      background: rgba(180, 180, 180, 0.3);
+      color: #aaa;
+      margin-top: 16px;
+    }
+    
+    .stage-label {
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      min-width: 180px;
+    }
+    
+    .stage-count {
+      font-size: 20px;
+      font-weight: 700;
+      min-width: 50px;
+      text-align: center;
+    }
+    
+    .stage-clients {
+      font-size: 12px;
+      text-align: right;
+      flex: 1;
+      opacity: 0.95;
+    }
+    
+    .stage-clients em {
+      opacity: 0.7;
+    }
+    
+    .stage-clients {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    
+    .client-logo {
+      height: 24px;
+      width: auto;
+      max-width: 80px;
+      object-fit: contain;
+      background: white;
+      border-radius: 3px;
+      padding: 2px 4px;
+    }
+    
+    .client-uncertain {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255,255,255,0.15);
+      border: 2px dashed rgba(255,255,255,0.5);
+      border-radius: 6px;
+      padding: 2px 6px;
+      gap: 4px;
+    }
+    
+    .client-uncertain span {
+      font-size: 14px;
+      font-weight: bold;
+      color: #ffeb3b;
+    }
+    
+    .client-text {
+      font-size: 11px;
+      opacity: 0.9;
+    }
+    
+    /* ============ 3D FUNNEL VISUALIZATION ============ */
+    .funnel-full-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+    
+    .funnel-3d-main-full {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+    
+    .funnel-svg-full {
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+    }
+    
+    .funnel-footer-info {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      width: 100%;
+    }
+    
+    .funnel-footer-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    
+    .funnel-footer-item.lost-item {
+      background: rgba(150, 150, 150, 0.15);
+      border: 1px solid rgba(150, 150, 150, 0.3);
+    }
+    
+    .funnel-footer-item.goal-item {
+      background: rgba(78, 237, 196, 0.1);
+      border: 1px solid rgba(78, 237, 196, 0.3);
+      color: var(--accent-mint);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    
+    .footer-label {
+      font-size: 12px;
+      color: #999;
+      margin-right: 5px;
+    }
+    
+    .footer-logo {
+      height: 28px;
+      width: auto;
+      max-width: 70px;
+      object-fit: contain;
+      background: white;
+      border-radius: 4px;
+      padding: 3px 6px;
+    }
+    
+    /* Keep old wrapper for backwards compatibility */
+    .funnel-3d-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 170px;
+      gap: 15px;
+      margin: 0;
+      align-items: center;
+    }
+    
+    .funnel-3d-main {
+      display: flex;
+      justify-content: center;
+    }
+    
+    .funnel-svg-large {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+    }
+    
+    .funnel-logos-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 100%;
+    }
+    
+    .funnel-logo-sm {
+      height: 24px;
+      width: auto;
+      max-width: 50px;
+      object-fit: contain;
+      background: white;
+      border-radius: 3px;
+      padding: 2px 4px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    
+    .funnel-logo-md {
+      height: 32px;
+      width: auto;
+      max-width: 70px;
+      object-fit: contain;
+      background: white;
+      border-radius: 4px;
+      padding: 3px 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    }
+    
+    .more-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: #0a2a2a;
+      background: rgba(255,255,255,0.8);
+      padding: 2px 6px;
+      border-radius: 10px;
+    }
+    
+    .more-text-lg {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0a2a2a;
+      background: rgba(255,255,255,0.9);
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+    
+    .uncertain-badge {
+      font-size: 10px;
+      color: #0a2a2a;
+      padding: 3px 8px;
+      background: rgba(245, 158, 11, 0.3);
+      border: 1px dashed rgba(180, 120, 0, 0.6);
+      border-radius: 4px;
+      font-weight: 500;
+    }
+    
+    .uncertain-badge-lg {
+      font-size: 12px;
+      color: #0a2a2a;
+      padding: 5px 12px;
+      background: rgba(245, 158, 11, 0.35);
+      border: 1px dashed rgba(180, 120, 0, 0.7);
+      border-radius: 5px;
+      font-weight: 600;
+    }
+    
+    .logo-with-question {
+      display: inline-flex;
+      align-items: center;
+      position: relative;
+      background: white;
+      border-radius: 4px;
+      padding: 3px 6px;
+      border: 1px dashed rgba(180, 120, 0, 0.6);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .logo-with-question .funnel-logo-md {
+      box-shadow: none;
+      padding: 0;
+      border-radius: 0;
+    }
+    
+    .q-mark {
+      color: #d97706;
+      font-size: 16px;
+      font-weight: 700;
+      margin-left: 2px;
+    }
+    
+    .funnel-side-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 60px;
+    }
+    
+    .funnel-detail-box {
+      background: rgba(78, 237, 196, 0.05);
+      border: 1px solid rgba(78, 237, 196, 0.2);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    
+    .funnel-detail-box h4 {
+      font-size: 13px;
+      color: var(--accent-mint);
+      margin: 0 0 12px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(78, 237, 196, 0.2);
+    }
+    
+    .funnel-detail-box.lost-box {
+      background: rgba(180, 180, 180, 0.1);
+      border-color: rgba(180, 180, 180, 0.3);
+    }
+    
+    .funnel-detail-box.lost-box h4 {
+      color: #999;
+    }
+    
+    .mini-logo {
+      height: 22px;
+      width: auto;
+      max-width: 65px;
+      object-fit: contain;
+      background: white;
+      border-radius: 3px;
+      padding: 2px 4px;
+    }
+    
+    .mini-logo-lg {
+      height: 30px;
+      width: auto;
+      max-width: 80px;
+      object-fit: contain;
+      background: white;
+      border-radius: 4px;
+      padding: 3px 6px;
+    }
+    
+    .lost-accounts {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    
+    .lost-text-name {
+      font-size: 12px;
+      color: #999;
+      background: rgba(255,255,255,0.1);
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid rgba(150,150,150,0.3);
+    }
+    
+    .funnel-goal {
+      background: rgba(78, 237, 196, 0.1);
+      border: 1px solid rgba(78, 237, 196, 0.3);
+      border-radius: 8px;
+      padding: 12px 16px;
+      text-align: center;
+    }
+    
+    .funnel-goal span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-mint);
+    }
+    
+    /* ============ PRODUCT TIMELINE ============ */
+    .product-timeline-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .product-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 16px 0;
+    }
+    
+    .timeline-row {
+      display: flex;
+      gap: 20px;
+      align-items: stretch;
+    }
+    
+    .timeline-label {
+      width: 140px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent-mint);
+      display: flex;
+      align-items: center;
+      padding-right: 14px;
+      border-right: 2px solid rgba(78, 237, 196, 0.3);
+    }
+    
+    .timeline-quarters {
+      flex: 1;
+      display: flex;
+      gap: 14px;
+    }
+    
+    .quarter {
+      flex: 1;
+      background: rgba(78, 237, 196, 0.05);
+      border: 1px solid rgba(78, 237, 196, 0.15);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    
+    .quarter.completed {
+      background: rgba(78, 237, 196, 0.1);
+      border-color: rgba(78, 237, 196, 0.3);
+    }
+    
+    .quarter.current {
+      background: rgba(78, 237, 196, 0.15);
+      border-color: var(--accent-mint);
+      box-shadow: 0 0 10px rgba(78, 237, 196, 0.2);
+    }
+    
+    .quarter.planned {
+      opacity: 0.7;
+      border-style: dashed;
+    }
+    
+    .q-header {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-mint);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .quarter ul {
+      margin: 0;
+      padding-left: 16px;
+      list-style: none;
+    }
+    
+    .quarter li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      position: relative;
+      line-height: 1.4;
+    }
+    
+    .quarter li::before {
+      content: '•';
+      position: absolute;
+      left: -14px;
+      color: var(--accent-mint);
+      font-size: 7px;
+      top: 4px;
+    }
+    
+    /* Product Insight Box */
+    .product-insight {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: linear-gradient(135deg, rgba(78, 237, 196, 0.08) 0%, rgba(42, 157, 143, 0.12) 100%);
+      border: 1px solid rgba(78, 237, 196, 0.25);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-top: 8px;
+    }
+    
+    .insight-icon {
+      font-size: 28px;
+      line-height: 1;
+    }
+    
+    .insight-text {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+    
+    .insight-text strong {
+      color: var(--text-primary);
+    }
+    
+    .insight-text em {
+      color: #f59e0b;
+      font-style: normal;
+      font-weight: 600;
+    }
+    
+    .insight-text .highlight {
+      color: var(--accent-mint);
+      font-weight: 600;
+      background: rgba(78, 237, 196, 0.15);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    
+    /* ============ CONFERENCE TIMELINE ============ */
+    .conference-timeline {
+      margin: 20px 0;
+    }
+    
+    .conf-months {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    
+    .conf-month {
+      flex: 1;
+      min-width: 80px;
+    }
+    
+    .conf-month.empty {
+      flex: 0.5;
+    }
+    
+    .month-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 4px;
+      background: rgba(78, 237, 196, 0.1);
+      border-radius: 4px;
+    }
+    
+    .conf-event {
+      background: rgba(78, 237, 196, 0.15);
+      border: 1px solid rgba(78, 237, 196, 0.3);
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    
+    .conf-event.highlight {
+      background: rgba(78, 237, 196, 0.3);
+      border-color: var(--accent-mint);
+      box-shadow: 0 0 10px rgba(78, 237, 196, 0.3);
+    }
+    
+    .conf-event.small {
+      padding: 6px;
+    }
+    
+    .event-name {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    
+    .event-date {
+      font-size: 9px;
+      color: var(--text-secondary);
+    }
+    
+    .event-cost {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-mint);
+      margin-top: 4px;
+    }
+    
+    .no-events {
+      text-align: center;
+      color: #555;
+      font-size: 12px;
+      padding: 20px 0;
+    }
+    
+    /* ============ GTM LAYOUT ============ */
+    .gtm-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 40px;
+      margin-top: 16px;
+    }
+    
+    .gtm-conferences h3,
+    .gtm-box h3 {
+      font-size: 14px;
+      color: var(--accent-mint);
+      margin-bottom: 16px;
+      margin-top: 0;
+    }
+    
+    .conf-vertical {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .conf-row {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      background: rgba(78, 237, 196, 0.08);
+      border-left: 3px solid rgba(78, 237, 196, 0.3);
+      border-radius: 0 6px 6px 0;
+    }
+    
+    .conf-row.highlight {
+      background: rgba(78, 237, 196, 0.2);
+      border-left-color: var(--accent-mint);
+    }
+    
+    .conf-date {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      min-width: 70px;
+    }
+    
+    .conf-info {
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .conf-name {
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+    
+    .conf-budget {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-mint);
+    }
+    
+    .conf-total {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: rgba(78, 237, 196, 0.15);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-mint);
+      text-align: right;
+    }
+    
+    .gtm-right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .gtm-box {
+      background: rgba(78, 237, 196, 0.05);
+      border: 1px solid rgba(78, 237, 196, 0.2);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    
+    .hire-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(78, 237, 196, 0.1);
+    }
+    
+    .hire-item:last-child {
+      border-bottom: none;
+    }
+    
+    .hire-role {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+    
+    .hire-status {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .hire-status.searching {
+      background: rgba(245, 158, 11, 0.2);
+      color: #f59e0b;
+    }
+    
+    .hire-status.confirmed {
+      background: rgba(16, 185, 129, 0.2);
+      color: #10b981;
+    }
+    
+    .agency-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    
+    .agency-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    
+    .agency-type {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    
+    .agency-services {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    .service-tag {
+      font-size: 11px;
+      padding: 5px 12px;
+      background: rgba(78, 237, 196, 0.1);
+      border: 1px solid rgba(78, 237, 196, 0.2);
+      border-radius: 16px;
+      color: var(--text-secondary);
+    }
+    
+    .sales-costs {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(78, 237, 196, 0.15);
+    }
+    
+    .cost-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+    
+    .cost-label {
+      color: var(--text-secondary);
+    }
+    
+    .cost-value {
+      font-weight: 600;
+      color: var(--accent-mint);
+    }
+    
+    .sales-quota {
+      margin-top: 12px;
+      padding: 10px;
+      background: rgba(78, 237, 196, 0.08);
+      border-radius: 6px;
+    }
+    
+    .quota-header {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    
+    .quota-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .quota-label {
+      color: var(--text-secondary);
+    }
+    
+    .quota-value {
+      font-weight: 700;
+      color: var(--accent-mint);
+    }
+    
+    .agency-cost {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(78, 237, 196, 0.15);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-mint);
+      text-align: right;
+    }
+    
+    /* ============ EXPENSE MATRIX ============ */
+    .expense-matrix {
+      margin: 16px 0;
+    }
+    
+    .expense-matrix table {
+      font-size: 12px;
+    }
+    
+    .expense-matrix th:first-child {
+      width: 140px;
+    }
+    
+    .expense-matrix td {
+      text-align: center;
+    }
+    
+    .expense-matrix tr:last-child td {
+      font-weight: 600;
+      background: rgba(78, 237, 196, 0.1);
+      color: var(--text-primary);
+    }
+    
+    .expense-matrix td:last-child {
+      font-weight: 600;
+      background: rgba(78, 237, 196, 0.1);
+      color: var(--text-primary);
+    }
+    
+    /* ============ FOOTNOTES ============ */
+    small {
+      display: block;
+      font-size: 10px;
+      color: var(--text-secondary);
+      margin-top: 16px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(78, 237, 196, 0.2);
+      opacity: 0.8;
+    }
+    
+    small a {
+      color: var(--accent-mint);
+      text-decoration: none;
+    }
+    
+    /* ============ CODE ============ */
+    code {
+      background: rgba(78, 237, 196, 0.1);
+      color: var(--accent-mint);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 0.9em;
+    }
+    
+    /* ============ TITLE SLIDE ============ */
+    .title-slide {
+      justify-content: center;
+    }
+    
+    .title-slide .slide-content {
+      justify-content: center;
+      padding-top: 80px;
+    }
+    
+    .title-slide h1 {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+    
+    .title-slide h2 {
+      font-size: 28px;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    
+    .title-slide p {
+      font-size: 20px;
+      color: var(--text-secondary);
+    }
+    
+    /* ============ CLOSING SLIDE ============ */
+    .closing-slide .slide-content {
+      justify-content: center;
+      align-items: flex-start;
+    }
+    
+    .closing-slide h2 {
+      font-size: 56px;
+    }
+    
+    /* ============ TWO COLUMN LAYOUT ============ */
+    .two-col {
+      display: flex;
+      gap: 40px;
+    }
+    
+    .two-col > div {
+      flex: 1;
+    }
+    
+    /* ============ SCREEN VIEW ============ */
+    @media screen {
+      body {
+        padding: 40px;
+        background: #050f0f;
+      }
+      
+      .slide {
+        margin: 40px auto;
+        box-shadow: 
+          0 25px 50px -12px rgba(0, 0, 0, 0.5),
+          0 0 0 1px rgba(78, 237, 196, 0.1);
+        border-radius: 8px;
+      }
+    }
+    
+    /* ============ QUADRANT CHART ============ */
+    .quadrant-container {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      aspect-ratio: 1 / 0.85;
+      border-left: 2px solid rgba(78, 237, 196, 0.4);
+      border-bottom: 2px solid rgba(78, 237, 196, 0.4);
+      background:
+        linear-gradient(to right, rgba(78, 237, 196, 0.04) 0%, rgba(78, 237, 196, 0.04) 100%);
+    }
+
+    .quadrant-grid {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Dashed crosshair lines at 50% */
+    .quadrant-grid::before,
+    .quadrant-grid::after {
+      content: '';
+      position: absolute;
+      background: rgba(78, 237, 196, 0.15);
+    }
+
+    .quadrant-grid::before {
+      /* vertical center line */
+      left: 50%;
+      top: 0;
+      width: 1px;
+      height: 100%;
+      border-left: 1px dashed rgba(78, 237, 196, 0.25);
+      background: none;
+    }
+
+    .quadrant-grid::after {
+      /* horizontal center line */
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      border-top: 1px dashed rgba(78, 237, 196, 0.25);
+      background: none;
+    }
+
+    .quadrant-dot {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--text-secondary);
+      transform: translate(-50%, -50%);
+      z-index: 2;
+    }
+
+    .quadrant-dot-label {
+      position: absolute;
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transform: translate(-50%, 0);
+      left: 50%;
+      top: 16px;
+    }
+
+    .quadrant-dot.tweezr {
+      width: 18px;
+      height: 18px;
+      background: var(--accent-mint);
+      box-shadow: 0 0 12px rgba(78, 237, 196, 0.6), 0 0 24px rgba(78, 237, 196, 0.3);
+      z-index: 3;
+    }
+
+    .quadrant-dot.tweezr .quadrant-dot-label {
+      color: var(--accent-mint);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .quadrant-axis-label {
+      position: absolute;
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-secondary);
+      opacity: 0.8;
+    }
+
+    .quadrant-axis-label.x-left {
+      bottom: -22px;
+      left: 0;
+    }
+
+    .quadrant-axis-label.x-right {
+      bottom: -22px;
+      right: 0;
+    }
+
+    .quadrant-axis-label.y-bottom {
+      top: 100%;
+      left: -10px;
+      transform: rotate(-90deg);
+      transform-origin: top left;
+      margin-top: 4px;
+    }
+
+    .quadrant-axis-label.y-top {
+      bottom: 100%;
+      left: -10px;
+      transform: rotate(-90deg);
+      transform-origin: bottom left;
+      margin-bottom: 4px;
+    }
+
+    .quadrant-zone-label {
+      position: absolute;
+      font-size: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.35;
+      color: var(--text-secondary);
+    }
+
+    .quadrant-zone-label.top-left {
+      top: 8px;
+      left: 12px;
+    }
+
+    .quadrant-zone-label.bottom-left {
+      bottom: 8px;
+      left: 12px;
+    }
+
+    .quadrant-zone-label.bottom-right {
+      bottom: 8px;
+      right: 12px;
+    }
+
+    .quadrant-zone-label.top-right {
+      top: 8px;
+      right: 12px;
+      color: var(--accent-mint);
+      opacity: 0.5;
+    }
+
+    .quadrant-x-title {
+      position: absolute;
+      bottom: -36px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .quadrant-x-title .arrow {
+      color: var(--accent-mint);
+      margin: 0 4px;
+    }
+
+    .quadrant-y-title {
+      position: absolute;
+      left: -36px;
+      top: 50%;
+      transform: rotate(-90deg) translateX(-50%);
+      transform-origin: left center;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .quadrant-y-title .arrow {
+      color: var(--accent-mint);
+      margin: 0 4px;
+    }
+
+    /* ============ COMPETITOR LEGEND ============ */
+    .competitor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .competitor-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(78, 237, 196, 0.04);
+      border-radius: 6px;
+      border-left: 3px solid rgba(78, 237, 196, 0.15);
+    }
+
+    .competitor-item.is-tweezr {
+      background: rgba(78, 237, 196, 0.1);
+      border-left-color: var(--accent-mint);
+    }
+
+    .competitor-item .comp-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--text-secondary);
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .competitor-item.is-tweezr .comp-dot {
+      background: var(--accent-mint);
+      box-shadow: 0 0 6px rgba(78, 237, 196, 0.5);
+    }
+
+    .comp-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .comp-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .competitor-item.is-tweezr .comp-name {
+      color: var(--accent-mint);
+    }
+
+    .comp-desc {
+      font-size: 10px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* ============ CAPABILITY PILLS ============ */
+    .cap-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .cap-core {
+      background: rgba(78, 237, 196, 0.2);
+      color: var(--accent-mint);
+      border: 1px solid rgba(78, 237, 196, 0.4);
+    }
+
+    .cap-partial {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .cap-none {
+      background: transparent;
+      color: rgba(255, 255, 255, 0.25);
+      border: 1px dashed rgba(255, 255, 255, 0.15);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    /* Capability comparison table */
+    .cap-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 0 0;
+      font-size: 12px;
+    }
+
+    .cap-table th {
+      font-size: 10px;
+      padding: 7px 8px;
+      text-align: center;
+      background: rgba(78, 237, 196, 0.08);
+      border-bottom: 2px solid rgba(78, 237, 196, 0.3);
+    }
+
+    .cap-table th:first-child {
+      text-align: left;
+      min-width: 160px;
+    }
+
+    .cap-table td {
+      padding: 8px;
+      text-align: center;
+      border-bottom: 1px solid rgba(78, 237, 196, 0.1);
+      vertical-align: middle;
+    }
+
+    .cap-table td:first-child {
+      text-align: left;
+      font-size: 12px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .cap-table th.tweezr-th {
+      background: rgba(78, 237, 196, 0.18);
+      color: var(--accent-mint);
+      font-weight: 700;
+    }
+
+    /* ============ HERO STAT ============ */
+    .hero-stat {
+      background: linear-gradient(135deg, rgba(78, 237, 196, 0.12) 0%, rgba(78, 237, 196, 0.03) 100%);
+      border: 2px solid var(--accent-mint);
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .hero-number {
+      font-size: 72px;
+      font-weight: 700;
+      color: var(--accent-mint);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      max-width: 220px;
+    }
+
+    .hero-desc strong {
+      color: var(--text-primary);
+    }
+
+    /* ============ PROOF BOXES (reusing funnel-detail-box pattern) ============ */
+    .proof-boxes {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .proof-boxes .funnel-detail-box {
+      padding: 14px 18px;
+    }
+
+    .proof-boxes .funnel-detail-box h4 {
+      font-size: 12px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+    }
+
+    .proof-boxes .funnel-detail-box ul {
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .proof-boxes .funnel-detail-box li {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+      padding-left: 14px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .proof-boxes .funnel-detail-box li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent-mint);
+      font-weight: bold;
+    }
+
+    /* ============ SLIDE-SPECIFIC OVERRIDES ============ */
+    .slide-problem blockquote {
+      font-size: 18px;
+      margin-bottom: 24px;
+      max-width: 850px;
+    }
+
+    .slide-problem .synthesis-box {
+      margin: 16px 0;
+    }
+
+    .slide-problem .synthesis-box h3 {
+      font-size: 16px;
+      color: var(--accent-mint);
+    }
+
+    .slide-problem .synthesis-box p {
+      font-size: 13px;
+    }
+
+    .slide-quadrant .two-col {
+      gap: 30px;
+      align-items: flex-start;
+      flex: 1;
+    }
+
+    .slide-quadrant .two-col > div:first-child {
+      flex: 1.3;
+      display: flex;
+      justify-content: center;
+      padding-top: 10px;
+    }
+
+    .slide-quadrant .two-col > div:last-child {
+      flex: 1;
+    }
+
+    .slide-positioning .diamond-list {
+      margin: 8px 0 12px 0;
+    }
+
+    .slide-positioning .diamond-list li {
+      margin-bottom: 8px;
+    }
+
+    .slide-positioning .li-content {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .slide-roi .two-col {
+      gap: 30px;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .slide-roi .two-col > div:first-child {
+      flex: 0.6;
+    }
+
+    .slide-roi .two-col > div:last-child {
+      flex: 1;
+    }
+
+    /* ============ PRINT ============ */
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+
+      .slide {
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      .diamond-list li .li-content::before {
+        content: '• ';
+        color: #4eedc4;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .quadrant-dot.tweezr {
+        box-shadow: none;
+        border: 2px solid var(--accent-mint);
+      }
+
+      .hero-stat {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .cap-core, .cap-partial, .cap-none {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+    <!-- ==================== SLIDE 1: THE LEGACY CHANGE PROBLEM ==================== -->
+    <section class="slide slide-problem" data-slide="1">
+      <div class="slide-content">
+        <h2>The Legacy Change Problem</h2>
+
+        <blockquote>Banks spend $200B+ annually maintaining legacy systems. The bottleneck isn't the code — it's <strong>understanding what it does</strong> well enough to change it safely.</blockquote>
+
+        <div class="synthesis-box">
+          <div>
+            <h3>Understand</h3>
+            <p>Business processes trapped in millions of lines of legacy code. Knowledge leaving with retiring experts. No single person holds the full picture.</p>
+          </div>
+          <div>
+            <h3>Assess</h3>
+            <p>Every change carries hidden risk. Without full impact visibility, teams move too slowly — or break production. Manual analysis doesn't scale.</p>
+          </div>
+          <div>
+            <h3>Act</h3>
+            <p>Translating insight into safe, validated change plans requires expertise that doesn't scale. Senior engineers become the bottleneck for every change.</p>
+          </div>
+        </div>
+
+        <small>Sources: Deloitte, "Legacy Modernization in Financial Services," 2024; McKinsey, "Tech Debt and the CIO Agenda," 2023.</small>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: COMPETITIVE LANDSCAPE (QUADRANT) ==================== -->
+    <section class="slide slide-quadrant" data-slide="2">
+      <div class="slide-content">
+        <h2>Competitive Landscape</h2>
+
+        <div class="two-col" style="flex: 1;">
+
+          <!-- Left: Quadrant chart -->
+          <div>
+            <div class="quadrant-container" style="margin: 24px auto 0;">
+              <div class="quadrant-grid">
+
+                <!-- Zone labels -->
+                <span class="quadrant-zone-label top-left">AI Coding Assistants</span>
+                <span class="quadrant-zone-label bottom-left">Code Analysis</span>
+                <span class="quadrant-zone-label bottom-right">Portfolio Visibility</span>
+                <span class="quadrant-zone-label top-right">Change Intelligence</span>
+
+                <!-- Dots positioned as % from left/bottom → CSS top/left -->
+                <!-- GitHub Copilot: far left, mid-high → left:12%, top:28% -->
+                <div class="quadrant-dot" style="left: 12%; top: 28%;">
+                  <span class="quadrant-dot-label">Copilot</span>
+                </div>
+
+                <!-- Amazon Q: left, low-mid → left:22%, top:60% -->
+                <div class="quadrant-dot" style="left: 22%; top: 60%;">
+                  <span class="quadrant-dot-label">Amazon Q</span>
+                </div>
+
+                <!-- MS0: left-center, low-mid → left:32%, top:58% -->
+                <div class="quadrant-dot" style="left: 32%; top: 58%;">
+                  <span class="quadrant-dot-label">MS0</span>
+                </div>
+
+                <!-- Swimm.io: center, low → left:48%, top:75% -->
+                <div class="quadrant-dot" style="left: 48%; top: 75%;">
+                  <span class="quadrant-dot-label">Swimm</span>
+                </div>
+
+                <!-- CAST: center-right, low-center → left:65%, top:65% -->
+                <div class="quadrant-dot" style="left: 65%; top: 65%;">
+                  <span class="quadrant-dot-label">CAST</span>
+                </div>
+
+                <!-- IBM: center-right, low-mid → left:68%, top:55% -->
+                <div class="quadrant-dot" style="left: 68%; top: 55%;">
+                  <span class="quadrant-dot-label">IBM</span>
+                </div>
+
+                <!-- Tweezr: far right, high → left:88%, top:14% -->
+                <div class="quadrant-dot tweezr" style="left: 88%; top: 14%;">
+                  <span class="quadrant-dot-label">Tweezr</span>
+                </div>
+
+              </div>
+
+              <!-- Axis titles -->
+              <div class="quadrant-x-title">Code-Level Focus <span class="arrow">&#x2192;</span> Business Process Focus</div>
+              <div class="quadrant-y-title">Static / Passive <span class="arrow">&#x2192;</span> Actionable Change Plans</div>
+            </div>
+          </div>
+
+          <!-- Right: Competitor legend -->
+          <div>
+            <div class="competitor-list" style="margin-top: 12px;">
+
+              <div class="competitor-item is-tweezr">
+                <div class="comp-dot"></div>
+                <div class="comp-info">
+                  <span class="comp-name">Tweezr</span>
+                  <span class="comp-desc">Business process reverse-engineering + actionable change plans from legacy code</span>
+                </div>
+              </div>
+
+              <div class="competitor-item">
+                <div class="comp-dot"></div>
+                <div class="comp-info">
+                  <span class="comp-name">GitHub Copilot</span>
+                  <span class="comp-desc">AI coding assistant for daily development acceleration</span>
+                </div>
+              </div>
+
+              <div class="competitor-item">
+                <div class="comp-dot"></div>
+                <div class="comp-info">
+                  <span class="comp-name">Amazon Q / MS0</span>
+                  <span class="comp-desc">Cloud-native code transformation and modernization tooling</span>
+                </div>
+              </div>
+
+              <div class="competitor-item">
+                <div class="comp-dot"></div>
+                <div class="comp-info">
+                  <span class="comp-name">Swimm.io</span>
+                  <span class="comp-desc">Code documentation and developer onboarding</span>
+                </div>
+              </div>
+
+              <div class="competitor-item">
+                <div class="comp-dot"></div>
+                <div class="comp-info">
+                  <span class="comp-name">CAST</span>
+                  <span class="comp-desc">Portfolio-grade code analysis, quality gates, and governance dashboards</span>
+                </div>
+              </div>
+
+              <div class="competitor-item">
+                <div class="comp-dot"></div>
+                <div class="comp-info">
+                  <span class="comp-name">IBM (watsonx)</span>
+                  <span class="comp-desc">Enterprise AI services for code understanding and modernization</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <small>Positioning reflects primary product capability. Most vendors have adjacent features. Based on core product focus, not marketing claims.</small>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: WHY TWEEZR IS DIFFERENT ==================== -->
+    <section class="slide slide-positioning" data-slide="3">
+      <div class="slide-content">
+        <h2>Why Tweezr Is Different</h2>
+
+        <ul class="diamond-list">
+          <li><span class="li-content"><strong>Born inside a bank.</strong> Built in production at a tier-1 bank, not in a lab. Every capability validated against real enterprise legacy systems.</span></li>
+          <li><span class="li-content"><strong>Business-scope change intelligence.</strong> We don't analyze code for code's sake. We reconstruct business processes and map the full blast radius of any proposed change.</span></li>
+          <li><span class="li-content"><strong>Evidence-based, not probabilistic.</strong> Every answer backed by deterministic code evidence — traceable call chains, data flows, impact paths. Not "likely" or "probably."</span></li>
+          <li><span class="li-content"><strong>From insight to action.</strong> Other tools stop at "here's what we found." Tweezr produces actionable change plans: what to modify, what to test, what the risks are.</span></li>
+        </ul>
+
+        <table class="cap-table">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th class="tweezr-th">Tweezr</th>
+              <th>Copilot</th>
+              <th>CAST / Swimm</th>
+              <th>Amazon Q / MS0</th>
+              <th>IBM</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Business process reverse-engineering</td>
+              <td><span class="cap-pill cap-core">Core</span></td>
+              <td><span class="cap-pill cap-none">Not addressed</span></td>
+              <td><span class="cap-pill cap-partial">Partial</span></td>
+              <td><span class="cap-pill cap-none">Not addressed</span></td>
+              <td><span class="cap-pill cap-partial">Partial</span></td>
+            </tr>
+            <tr>
+              <td>Change impact / blast radius</td>
+              <td><span class="cap-pill cap-core">Core</span></td>
+              <td><span class="cap-pill cap-none">Not addressed</span></td>
+              <td><span class="cap-pill cap-partial">Partial</span></td>
+              <td><span class="cap-pill cap-none">Not addressed</span></td>
+              <td><span class="cap-pill cap-partial">Partial</span></td>
+            </tr>
+            <tr>
+              <td>Actionable change plans</td>
+              <td><span class="cap-pill cap-core">Core</span></td>
+              <td><span class="cap-pill cap-none">Not addressed</span></td>
+              <td><span class="cap-pill cap-none">Not addressed</span></td>
+              <td><span class="cap-pill cap-none">Not addressed</span></td>
+              <td><span class="cap-pill cap-none">Not addressed</span></td>
+            </tr>
+            <tr>
+              <td>Daily coding acceleration</td>
+              <td><span class="cap-pill cap-none">Not addressed</span></td>
+              <td><span class="cap-pill cap-core">Core</span></td>
+              <td><span class="cap-pill cap-none">Not addressed</span></td>
+              <td><span class="cap-pill cap-partial">Partial</span></td>
+              <td><span class="cap-pill cap-none">Not addressed</span></td>
+            </tr>
+            <tr>
+              <td>Portfolio governance</td>
+              <td><span class="cap-pill cap-partial">Partial</span></td>
+              <td><span class="cap-pill cap-none">Not addressed</span></td>
+              <td><span class="cap-pill cap-core">Core</span></td>
+              <td><span class="cap-pill cap-none">Not addressed</span></td>
+              <td><span class="cap-pill cap-partial">Partial</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: BUSINESS IMPACT ==================== -->
+    <section class="slide slide-roi" data-slide="4">
+      <div class="slide-content">
+        <h2>Business Impact</h2>
+
+        <div class="two-col">
+
+          <!-- Left: Hero stat -->
+          <div>
+            <div class="hero-stat">
+              <div class="hero-number">70%</div>
+              <div class="hero-desc">reduction in <strong>reverse-engineering and spec design time</strong></div>
+            </div>
+          </div>
+
+          <!-- Right: Proof boxes -->
+          <div class="proof-boxes">
+
+            <div class="funnel-detail-box">
+              <h4>What This Means</h4>
+              <ul>
+                <li>Analysts execute senior-level changes in <strong>days not weeks</strong></li>
+                <li>3-week specs completed in <strong>under 1 week</strong></li>
+                <li>Risk assessment automated instead of requiring multiple senior experts</li>
+              </ul>
+            </div>
+
+            <div class="funnel-detail-box">
+              <h4>Where We Compete and Win</h4>
+              <ul>
+                <li>Selected over Copilot + CAST combinations at banks</li>
+                <li>Evaluated alongside MS0 and AWS Transform</li>
+                <li>Positioned by Kyndryl as core legacy modernization tool</li>
+              </ul>
+            </div>
+
+            <div class="funnel-detail-box">
+              <h4>Market Validation</h4>
+              <ul>
+                <li>Active deployments at tier-1 banks</li>
+                <li>Growing pipeline in EU/US</li>
+              </ul>
+            </div>
+
+          </div>
+
+        </div>
+
+        <small>ROI measured on reverse-engineering and specification tasks. Full change lifecycle reduction varies by system complexity.</small>
+      </div>
+    </section>
+
+</body>
+</html>

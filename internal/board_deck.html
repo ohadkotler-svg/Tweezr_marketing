@@ -1,0 +1,2763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tweezr - Board of Directors Meeting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a2a2a;
+      --bg-slide: #0d3333;
+      --bg-darker: #082222;
+      --text-primary: #ffffff;
+      --text-secondary: #b8d4d4;
+      --accent-mint: #4eedc4;
+      --accent-cyan: #5df5d0;
+      --accent-glow: rgba(78, 237, 196, 0.3);
+      --border-accent: rgba(78, 237, 196, 0.3);
+      
+      /* Timeline stage colors */
+      --stage-initial: #6b7280;
+      --stage-poc: #f59e0b;
+      --stage-pilot: #3b82f6;
+      --stage-commercial: #8b5cf6;
+      --stage-ongoing: #10b981;
+    }
+    
+    @page {
+      size: 297mm 210mm landscape;
+      margin: 0;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.5;
+      font-size: 16px;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    
+    /* ============ SLIDE LAYOUT ============ */
+    .slide {
+      width: 297mm;
+      height: 210mm;
+      background: linear-gradient(135deg, var(--bg-slide) 0%, var(--bg-darker) 100%);
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      page-break-inside: avoid;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .slide:last-child {
+      page-break-after: auto;
+    }
+    
+    /* Left accent bar */
+    .slide::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--accent-mint) 0%, transparent 100%);
+    }
+    
+    /* ============ CONTENT ============ */
+    .slide-content {
+      flex: 1;
+      padding: 48px 56px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* ============ TYPOGRAPHY ============ */
+    h1 {
+      font-size: 42px;
+      font-weight: 600;
+      color: var(--accent-mint);
+      margin-bottom: 24px;
+      letter-spacing: -0.5px;
+    }
+    
+    h2 {
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--accent-mint);
+      margin-bottom: 28px;
+      letter-spacing: -0.5px;
+    }
+    
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 24px;
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
+    }
+    
+    p {
+      font-size: 17px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      max-width: 900px;
+    }
+    
+    strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    
+    em {
+      font-style: italic;
+      color: var(--accent-mint);
+    }
+    
+    /* ============ BLOCKQUOTES ============ */
+    blockquote {
+      font-size: 20px;
+      color: var(--accent-mint);
+      margin: 16px 0;
+      padding: 0;
+      font-weight: 500;
+      font-style: normal;
+      max-width: 700px;
+      line-height: 1.4;
+    }
+    
+    blockquote strong {
+      color: var(--accent-cyan);
+    }
+    
+    /* ============ LISTS WITH DIAMOND BULLETS ============ */
+    .diamond-list {
+      list-style: none;
+      margin: 14px 0;
+      padding: 0;
+      position: relative;
+    }
+    
+    /* Vertical connector line removed for cleaner cross-platform rendering */
+    
+    .diamond-list li {
+      display: block;
+      margin-bottom: 14px;
+      padding-left: 24px;
+      position: relative;
+    }
+    
+    .diamond-list li::marker {
+      content: none;
+    }
+    
+    .diamond-list li .li-content::before {
+      content: '•';
+      color: var(--accent-mint);
+      font-size: 18px;
+      position: absolute;
+      left: 0;
+      top: -2px;
+    }
+    
+    .li-content {
+      font-size: 16px;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+    
+    /* ============ TABLES ============ */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 13px;
+    }
+    
+    th, td {
+      padding: 10px 12px;
+      line-height: 1.5;
+    }
+    
+    /* Timeline tables with many columns */
+    table:has(td.cell-initial), 
+    table:has(td.cell-poc),
+    table:has(td.cell-pilot),
+    table:has(td.cell-empty) {
+      font-size: 13px;
+    }
+    
+    table:has(td.cell-initial) th,
+    table:has(td.cell-poc) th,
+    table:has(td.cell-pilot) th,
+    table:has(td.cell-empty) th {
+      font-size: 12px;
+      padding: 8px 5px;
+    }
+    
+    table:has(td.cell-initial) td,
+    table:has(td.cell-poc) td,
+    table:has(td.cell-pilot) td,
+    table:has(td.cell-empty) td {
+      padding: 8px 5px;
+    }
+    
+    table:has(td.cell-initial) td,
+    table:has(td.cell-poc) td,
+    table:has(td.cell-pilot) td,
+    table:has(td.cell-empty) td {
+      padding: 8px 4px;
+      min-width: 32px;
+    }
+    
+    table:has(td.cell-initial) td:first-child,
+    table:has(td.cell-poc) td:first-child,
+    table:has(td.cell-pilot) td:first-child,
+    table:has(td.cell-empty) td:first-child {
+      min-width: 90px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    
+    table:has(td.cell-initial) td:last-child,
+    table:has(td.cell-poc) td:last-child,
+    table:has(td.cell-pilot) td:last-child {
+      min-width: 110px;
+      text-align: left;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    
+    th {
+      background: rgba(78, 237, 196, 0.1);
+      color: var(--text-primary);
+      font-weight: 600;
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 2px solid var(--accent-mint);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    td {
+      padding: 10px 12px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid rgba(78, 237, 196, 0.15);
+    }
+    
+    tr:hover td {
+      background: rgba(78, 237, 196, 0.05);
+    }
+    
+    /* Timeline colored cells */
+    .cell-initial { background: var(--stage-initial) !important; color: white !important; }
+    .cell-poc { background: var(--stage-poc) !important; color: white !important; }
+    .cell-pilot { background: var(--stage-pilot) !important; color: white !important; }
+    .cell-commercial { background: var(--stage-commercial) !important; color: white !important; }
+    .cell-ongoing { background: var(--stage-ongoing) !important; color: white !important; }
+    .cell-empty { background: transparent !important; }
+    
+    /* ============ FINANCE LAYOUT ============ */
+    .finance-layout {
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+    }
+    
+    .finance-left {
+      flex: 1.2;
+    }
+    
+    .finance-right {
+      flex: 0.8;
+      background: rgba(78, 237, 196, 0.05);
+      border: 1px solid rgba(78, 237, 196, 0.2);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    
+    .finance-right h3 {
+      margin-top: 0;
+      font-size: 14px;
+      color: var(--accent-mint);
+    }
+    
+    .runway-widget {
+      background: linear-gradient(135deg, rgba(78, 237, 196, 0.15) 0%, rgba(78, 237, 196, 0.03) 100%);
+      border: 2px solid var(--accent-mint);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    
+    .runway-widget h3 {
+      margin: 0 0 8px 0;
+      font-size: 13px;
+      color: var(--accent-mint);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .runway-asof {
+      font-size: 10px;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+    
+    .runway-content {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 4px;
+    }
+    
+    .runway-number {
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--accent-mint);
+      line-height: 1;
+    }
+    
+    .runway-unit {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    
+    .runway-end {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(78, 237, 196, 0.2);
+      font-size: 12px;
+    }
+    
+    .end-label {
+      color: var(--text-secondary);
+    }
+    
+    .end-date {
+      color: var(--text-primary);
+      font-weight: 600;
+      margin-left: 4px;
+    }
+    
+    .finance-right ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+    
+    .finance-right li {
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    
+    /* ============ CHARTS ============ */
+    .chart-container {
+      margin: 16px 0;
+    }
+    
+    .burn-chart {
+      width: 100%;
+      max-width: 550px;
+      height: auto;
+    }
+    
+    .chart-legend {
+      display: flex;
+      gap: 24px;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+    
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+    }
+    
+    .legend-color {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+    }
+    
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    
+    .chart-footnote {
+      font-size: 10px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      font-style: italic;
+      opacity: 0.8;
+    }
+    
+    .stage-initial { background: var(--stage-initial); }
+    .stage-poc { background: var(--stage-poc); }
+    .stage-pilot { background: var(--stage-pilot); }
+    .stage-commercial { background: var(--stage-commercial); }
+    .stage-ongoing { background: var(--stage-ongoing); }
+    
+    .timeline-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 16px;
+      font-size: 12px;
+    }
+    
+    .timeline-legend-inline {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    
+    .leg-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    
+    .leg-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+    }
+    
+    /* ============ TEAM LAYOUT ============ */
+    .team-layout {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 50px;
+      margin-top: 20px;
+      align-items: start;
+    }
+    
+    .team-chart {
+      padding-right: 20px;
+    }
+    
+    .team-chart h3 {
+      font-size: 15px;
+      margin-bottom: 20px;
+      color: var(--text-secondary);
+    }
+    
+    /* Vertical bar chart (columns left to right, bars aligned to bottom) */
+    .hc-chart-v {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+      height: 220px;
+      padding-bottom: 5px;
+    }
+    
+    .hc-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      height: 100%;
+      min-width: 45px;
+    }
+    
+    .hc-total-top {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    
+    .hc-bar-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      width: 100%;
+    }
+    
+    .hc-bar-v {
+      width: 100%;
+      max-width: 45px;
+      display: flex;
+      flex-direction: column;
+      border-radius: 4px 4px 0 0;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+    
+    .hc-contractors-v {
+      background: transparent;
+      border: 2px dashed #9E9E9E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: #9E9E9E;
+      min-height: 18px;
+      border-radius: 4px 4px 0 0;
+      margin-bottom: -1px;
+    }
+    
+    .hc-rd-v {
+      background: #2196F3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: white;
+      min-height: 22px;
+    }
+    
+    .hc-gtm-v {
+      background: #4CAF50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: white;
+      min-height: 18px;
+    }
+    
+    .hc-label-v {
+      font-size: 9px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    
+    .hc-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-top: 16px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    
+    .hc-legend .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      margin-right: 4px;
+    }
+    
+    .hc-legend .dot.rd { background: #2196F3; }
+    .hc-legend .dot.gtm { background: #4CAF50; }
+    .hc-legend .dot.contractors { background: transparent; border: 2px dashed #9E9E9E; }
+    .hc-legend .dot.forecast { background: rgba(255,255,255,0.35); }
+    
+    .fc-badge {
+      display: inline-block;
+      font-size: 7px;
+      font-weight: 700;
+      color: #aaa;
+      background: rgba(255,255,255,0.15);
+      padding: 1px 3px;
+      border-radius: 2px;
+      margin-left: 2px;
+      vertical-align: middle;
+    }
+    
+    /* Team summary stats */
+    .roster-summary {
+      background: rgba(78, 237, 196, 0.08) !important;
+      border: 1px solid rgba(78, 237, 196, 0.25) !important;
+    }
+    
+    .summary-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 16px;
+    }
+    
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+    
+    .stat-label {
+      color: var(--text-secondary);
+    }
+    
+    .stat-value {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .stat-total {
+      grid-column: span 2;
+      border-top: 1px solid rgba(78, 237, 196, 0.2);
+      padding-top: 6px;
+      margin-top: 4px;
+    }
+    
+    .stat-total .stat-value {
+      color: var(--accent-mint);
+    }
+    
+    .team-roster {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: rgba(78, 237, 196, 0.03);
+      border: 1px solid rgba(78, 237, 196, 0.15);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    
+    .roster-section h4 {
+      font-size: 13px;
+      margin-bottom: 8px;
+      color: var(--accent-primary);
+      border-bottom: 1px solid rgba(78, 237, 196, 0.2);
+      padding-bottom: 4px;
+    }
+    
+    .roster-names {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 16px;
+    }
+    
+    .roster-names span {
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+    
+    .roster-names em {
+      color: var(--text-secondary);
+      font-style: normal;
+      margin-left: 4px;
+    }
+    
+    .roster-names small {
+      color: var(--accent-primary);
+      font-size: 10px;
+      margin-left: 4px;
+    }
+    
+    .roster-names.contractors span {
+      color: var(--text-secondary);
+      font-size: 11px;
+    }
+    
+    /* ============ TWEEZR COLUMN HIGHLIGHT ============ */
+    .competitive-table .tweezr-col {
+      background: rgba(78, 237, 196, 0.15) !important;
+      border-left: 2px solid var(--accent-primary) !important;
+      border-right: 2px solid var(--accent-primary) !important;
+    }
+    
+    .competitive-table th.tweezr-col {
+      background: rgba(78, 237, 196, 0.3) !important;
+      color: var(--accent-primary) !important;
+      font-weight: 700;
+    }
+    
+    .competitive-table tr:last-child .tweezr-col {
+      border-bottom: 2px solid var(--accent-primary) !important;
+    }
+    
+    .table-separator td {
+      height: 12px !important;
+      padding: 0 !important;
+      background: rgba(128, 128, 128, 0.3) !important;
+      border: none !important;
+    }
+    
+    /* ============ FUNNEL PYRAMID ============ */
+    .funnel-pyramid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin: 20px 0;
+    }
+    
+    .funnel-stage {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 20px;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    
+    .funnel-stage.stage-closed-won {
+      background: rgba(78, 237, 196, 0.9);
+      color: #1a2f2f;
+    }
+    
+    .funnel-stage.stage-commercial {
+      background: rgba(78, 237, 196, 0.7);
+      color: #1a2f2f;
+    }
+    
+    .funnel-stage.stage-pilot {
+      background: rgba(78, 237, 196, 0.5);
+      color: white;
+    }
+    
+    .funnel-stage.stage-evaluation {
+      background: rgba(78, 237, 196, 0.35);
+      color: white;
+    }
+    
+    .funnel-stage.stage-early {
+      background: rgba(78, 237, 196, 0.2);
+      color: white;
+    }
+    
+    .funnel-stage.stage-lost {
+      background: rgba(180, 180, 180, 0.3);
+      color: #aaa;
+      margin-top: 16px;
+    }
+    
+    .stage-label {
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      min-width: 180px;
+    }
+    
+    .stage-count {
+      font-size: 20px;
+      font-weight: 700;
+      min-width: 50px;
+      text-align: center;
+    }
+    
+    .stage-clients {
+      font-size: 12px;
+      text-align: right;
+      flex: 1;
+      opacity: 0.95;
+    }
+    
+    .stage-clients em {
+      opacity: 0.7;
+    }
+    
+    .stage-clients {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    
+    .client-logo {
+      height: 24px;
+      width: auto;
+      max-width: 80px;
+      object-fit: contain;
+      background: white;
+      border-radius: 3px;
+      padding: 2px 4px;
+    }
+    
+    .client-uncertain {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255,255,255,0.15);
+      border: 2px dashed rgba(255,255,255,0.5);
+      border-radius: 6px;
+      padding: 2px 6px;
+      gap: 4px;
+    }
+    
+    .client-uncertain span {
+      font-size: 14px;
+      font-weight: bold;
+      color: #ffeb3b;
+    }
+    
+    .client-text {
+      font-size: 11px;
+      opacity: 0.9;
+    }
+    
+    /* ============ 3D FUNNEL VISUALIZATION ============ */
+    .funnel-full-layout {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+    
+    .funnel-3d-main-full {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+    
+    .funnel-svg-full {
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+    }
+    
+    .funnel-footer-info {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      width: 100%;
+    }
+    
+    .funnel-footer-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    
+    .funnel-footer-item.lost-item {
+      background: rgba(150, 150, 150, 0.15);
+      border: 1px solid rgba(150, 150, 150, 0.3);
+    }
+    
+    .funnel-footer-item.goal-item {
+      background: rgba(78, 237, 196, 0.1);
+      border: 1px solid rgba(78, 237, 196, 0.3);
+      color: var(--accent-mint);
+      font-weight: 600;
+      font-size: 13px;
+    }
+    
+    .footer-label {
+      font-size: 12px;
+      color: #999;
+      margin-right: 5px;
+    }
+    
+    .footer-logo {
+      height: 28px;
+      width: auto;
+      max-width: 70px;
+      object-fit: contain;
+      background: white;
+      border-radius: 4px;
+      padding: 3px 6px;
+    }
+    
+    /* Keep old wrapper for backwards compatibility */
+    .funnel-3d-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 170px;
+      gap: 15px;
+      margin: 0;
+      align-items: center;
+    }
+    
+    .funnel-3d-main {
+      display: flex;
+      justify-content: center;
+    }
+    
+    .funnel-svg-large {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+    }
+    
+    .funnel-logos-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 100%;
+    }
+    
+    .funnel-logo-sm {
+      height: 24px;
+      width: auto;
+      max-width: 50px;
+      object-fit: contain;
+      background: white;
+      border-radius: 3px;
+      padding: 2px 4px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    
+    .funnel-logo-md {
+      height: 32px;
+      width: auto;
+      max-width: 70px;
+      object-fit: contain;
+      background: white;
+      border-radius: 4px;
+      padding: 3px 6px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    }
+    
+    .more-text {
+      font-size: 11px;
+      font-weight: 600;
+      color: #0a2a2a;
+      background: rgba(255,255,255,0.8);
+      padding: 2px 6px;
+      border-radius: 10px;
+    }
+    
+    .more-text-lg {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0a2a2a;
+      background: rgba(255,255,255,0.9);
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+    
+    .uncertain-badge {
+      font-size: 10px;
+      color: #0a2a2a;
+      padding: 3px 8px;
+      background: rgba(245, 158, 11, 0.3);
+      border: 1px dashed rgba(180, 120, 0, 0.6);
+      border-radius: 4px;
+      font-weight: 500;
+    }
+    
+    .uncertain-badge-lg {
+      font-size: 12px;
+      color: #0a2a2a;
+      padding: 5px 12px;
+      background: rgba(245, 158, 11, 0.35);
+      border: 1px dashed rgba(180, 120, 0, 0.7);
+      border-radius: 5px;
+      font-weight: 600;
+    }
+    
+    .logo-with-question {
+      display: inline-flex;
+      align-items: center;
+      position: relative;
+      background: white;
+      border-radius: 4px;
+      padding: 3px 6px;
+      border: 1px dashed rgba(180, 120, 0, 0.6);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .logo-with-question .funnel-logo-md {
+      box-shadow: none;
+      padding: 0;
+      border-radius: 0;
+    }
+    
+    .q-mark {
+      color: #d97706;
+      font-size: 16px;
+      font-weight: 700;
+      margin-left: 2px;
+    }
+    
+    .funnel-side-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 60px;
+    }
+    
+    .funnel-detail-box {
+      background: rgba(78, 237, 196, 0.05);
+      border: 1px solid rgba(78, 237, 196, 0.2);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    
+    .funnel-detail-box h4 {
+      font-size: 13px;
+      color: var(--accent-mint);
+      margin: 0 0 12px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(78, 237, 196, 0.2);
+    }
+    
+    .funnel-detail-box.lost-box {
+      background: rgba(180, 180, 180, 0.1);
+      border-color: rgba(180, 180, 180, 0.3);
+    }
+    
+    .funnel-detail-box.lost-box h4 {
+      color: #999;
+    }
+    
+    .mini-logo {
+      height: 22px;
+      width: auto;
+      max-width: 65px;
+      object-fit: contain;
+      background: white;
+      border-radius: 3px;
+      padding: 2px 4px;
+    }
+    
+    .mini-logo-lg {
+      height: 30px;
+      width: auto;
+      max-width: 80px;
+      object-fit: contain;
+      background: white;
+      border-radius: 4px;
+      padding: 3px 6px;
+    }
+    
+    .lost-accounts {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    
+    .lost-text-name {
+      font-size: 12px;
+      color: #999;
+      background: rgba(255,255,255,0.1);
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid rgba(150,150,150,0.3);
+    }
+    
+    .funnel-goal {
+      background: rgba(78, 237, 196, 0.1);
+      border: 1px solid rgba(78, 237, 196, 0.3);
+      border-radius: 8px;
+      padding: 12px 16px;
+      text-align: center;
+    }
+    
+    .funnel-goal span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-mint);
+    }
+    
+    /* ============ PRODUCT TIMELINE ============ */
+    .product-timeline-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .product-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 16px 0;
+    }
+    
+    .timeline-row {
+      display: flex;
+      gap: 20px;
+      align-items: stretch;
+    }
+    
+    .timeline-label {
+      width: 140px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent-mint);
+      display: flex;
+      align-items: center;
+      padding-right: 14px;
+      border-right: 2px solid rgba(78, 237, 196, 0.3);
+    }
+    
+    .timeline-quarters {
+      flex: 1;
+      display: flex;
+      gap: 14px;
+    }
+    
+    .quarter {
+      flex: 1;
+      background: rgba(78, 237, 196, 0.05);
+      border: 1px solid rgba(78, 237, 196, 0.15);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    
+    .quarter.completed {
+      background: rgba(78, 237, 196, 0.1);
+      border-color: rgba(78, 237, 196, 0.3);
+    }
+    
+    .quarter.current {
+      background: rgba(78, 237, 196, 0.15);
+      border-color: var(--accent-mint);
+      box-shadow: 0 0 10px rgba(78, 237, 196, 0.2);
+    }
+    
+    .quarter.planned {
+      opacity: 0.7;
+      border-style: dashed;
+    }
+    
+    .q-header {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-mint);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .quarter ul {
+      margin: 0;
+      padding-left: 16px;
+      list-style: none;
+    }
+    
+    .quarter li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      position: relative;
+      line-height: 1.4;
+    }
+    
+    .quarter li::before {
+      content: '•';
+      position: absolute;
+      left: -14px;
+      color: var(--accent-mint);
+      font-size: 7px;
+      top: 4px;
+    }
+    
+    /* Product Insight Box */
+    .product-insight {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: linear-gradient(135deg, rgba(78, 237, 196, 0.08) 0%, rgba(42, 157, 143, 0.12) 100%);
+      border: 1px solid rgba(78, 237, 196, 0.25);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-top: 8px;
+    }
+    
+    .insight-icon {
+      font-size: 28px;
+      line-height: 1;
+    }
+    
+    .insight-text {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+    
+    .insight-text strong {
+      color: var(--text-primary);
+    }
+    
+    .insight-text em {
+      color: #f59e0b;
+      font-style: normal;
+      font-weight: 600;
+    }
+    
+    .insight-text .highlight {
+      color: var(--accent-mint);
+      font-weight: 600;
+      background: rgba(78, 237, 196, 0.15);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    
+    /* ============ CONFERENCE TIMELINE ============ */
+    .conference-timeline {
+      margin: 20px 0;
+    }
+    
+    .conf-months {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    
+    .conf-month {
+      flex: 1;
+      min-width: 80px;
+    }
+    
+    .conf-month.empty {
+      flex: 0.5;
+    }
+    
+    .month-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 4px;
+      background: rgba(78, 237, 196, 0.1);
+      border-radius: 4px;
+    }
+    
+    .conf-event {
+      background: rgba(78, 237, 196, 0.15);
+      border: 1px solid rgba(78, 237, 196, 0.3);
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    
+    .conf-event.highlight {
+      background: rgba(78, 237, 196, 0.3);
+      border-color: var(--accent-mint);
+      box-shadow: 0 0 10px rgba(78, 237, 196, 0.3);
+    }
+    
+    .conf-event.small {
+      padding: 6px;
+    }
+    
+    .event-name {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    
+    .event-date {
+      font-size: 9px;
+      color: var(--text-secondary);
+    }
+    
+    .event-cost {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-mint);
+      margin-top: 4px;
+    }
+    
+    .no-events {
+      text-align: center;
+      color: #555;
+      font-size: 12px;
+      padding: 20px 0;
+    }
+    
+    /* ============ GTM LAYOUT ============ */
+    .gtm-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 40px;
+      margin-top: 16px;
+    }
+    
+    .gtm-conferences h3,
+    .gtm-box h3 {
+      font-size: 14px;
+      color: var(--accent-mint);
+      margin-bottom: 16px;
+      margin-top: 0;
+    }
+    
+    .conf-vertical {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .conf-row {
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      background: rgba(78, 237, 196, 0.08);
+      border-left: 3px solid rgba(78, 237, 196, 0.3);
+      border-radius: 0 6px 6px 0;
+    }
+    
+    .conf-row.highlight {
+      background: rgba(78, 237, 196, 0.2);
+      border-left-color: var(--accent-mint);
+    }
+    
+    .conf-date {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      min-width: 70px;
+    }
+    
+    .conf-info {
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .conf-name {
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+    
+    .conf-budget {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-mint);
+    }
+    
+    .conf-total {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: rgba(78, 237, 196, 0.15);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-mint);
+      text-align: right;
+    }
+    
+    .gtm-right {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .gtm-box {
+      background: rgba(78, 237, 196, 0.05);
+      border: 1px solid rgba(78, 237, 196, 0.2);
+      border-radius: 10px;
+      padding: 20px;
+    }
+    
+    .hire-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(78, 237, 196, 0.1);
+    }
+    
+    .hire-item:last-child {
+      border-bottom: none;
+    }
+    
+    .hire-role {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+    
+    .hire-status {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .hire-status.searching {
+      background: rgba(245, 158, 11, 0.2);
+      color: #f59e0b;
+    }
+    
+    .hire-status.confirmed {
+      background: rgba(16, 185, 129, 0.2);
+      color: #10b981;
+    }
+    
+    .agency-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    
+    .agency-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    
+    .agency-type {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    
+    .agency-services {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    
+    .service-tag {
+      font-size: 11px;
+      padding: 5px 12px;
+      background: rgba(78, 237, 196, 0.1);
+      border: 1px solid rgba(78, 237, 196, 0.2);
+      border-radius: 16px;
+      color: var(--text-secondary);
+    }
+    
+    .sales-costs {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(78, 237, 196, 0.15);
+    }
+    
+    .cost-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+    
+    .cost-label {
+      color: var(--text-secondary);
+    }
+    
+    .cost-value {
+      font-weight: 600;
+      color: var(--accent-mint);
+    }
+    
+    .sales-quota {
+      margin-top: 12px;
+      padding: 10px;
+      background: rgba(78, 237, 196, 0.08);
+      border-radius: 6px;
+    }
+    
+    .quota-header {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+    
+    .quota-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 3px;
+    }
+    
+    .quota-label {
+      color: var(--text-secondary);
+    }
+    
+    .quota-value {
+      font-weight: 700;
+      color: var(--accent-mint);
+    }
+    
+    .agency-cost {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(78, 237, 196, 0.15);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-mint);
+      text-align: right;
+    }
+    
+    /* ============ EXPENSE MATRIX ============ */
+    .expense-matrix {
+      margin: 16px 0;
+    }
+    
+    .expense-matrix table {
+      font-size: 12px;
+    }
+    
+    .expense-matrix th:first-child {
+      width: 140px;
+    }
+    
+    .expense-matrix td {
+      text-align: center;
+    }
+    
+    .expense-matrix tr:last-child td {
+      font-weight: 600;
+      background: rgba(78, 237, 196, 0.1);
+      color: var(--text-primary);
+    }
+    
+    .expense-matrix td:last-child {
+      font-weight: 600;
+      background: rgba(78, 237, 196, 0.1);
+      color: var(--text-primary);
+    }
+    
+    /* ============ FOOTNOTES ============ */
+    small {
+      display: block;
+      font-size: 10px;
+      color: var(--text-secondary);
+      margin-top: 16px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(78, 237, 196, 0.2);
+      opacity: 0.8;
+    }
+    
+    small a {
+      color: var(--accent-mint);
+      text-decoration: none;
+    }
+    
+    /* ============ CODE ============ */
+    code {
+      background: rgba(78, 237, 196, 0.1);
+      color: var(--accent-mint);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 0.9em;
+    }
+    
+    /* ============ TITLE SLIDE ============ */
+    .title-slide {
+      justify-content: center;
+    }
+    
+    .title-slide .slide-content {
+      justify-content: center;
+      padding-top: 80px;
+    }
+    
+    .title-slide h1 {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+    
+    .title-slide h2 {
+      font-size: 28px;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    
+    .title-slide p {
+      font-size: 20px;
+      color: var(--text-secondary);
+    }
+    
+    /* ============ CLOSING SLIDE ============ */
+    .closing-slide .slide-content {
+      justify-content: center;
+      align-items: flex-start;
+    }
+    
+    .closing-slide h2 {
+      font-size: 56px;
+    }
+    
+    /* ============ TWO COLUMN LAYOUT ============ */
+    .two-col {
+      display: flex;
+      gap: 40px;
+    }
+    
+    .two-col > div {
+      flex: 1;
+    }
+    
+    /* ============ SCREEN VIEW ============ */
+    @media screen {
+      body {
+        padding: 40px;
+        background: #050f0f;
+      }
+      
+      .slide {
+        margin: 40px auto;
+        box-shadow: 
+          0 25px 50px -12px rgba(0, 0, 0, 0.5),
+          0 0 0 1px rgba(78, 237, 196, 0.1);
+        border-radius: 8px;
+      }
+    }
+    
+    /* ============ PRINT ============ */
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      
+      .slide {
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      
+      .diamond-list li .li-content::before {
+        content: '• ';
+        color: #4eedc4;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+    <section class="slide title-slide" data-slide="1">
+      <div class="slide-content">
+        <h1>Tweezr - Board of Directors Meeting</h1>
+
+<p>Q4/2025</p>
+
+<p>January 14, 2026</p>
+
+<p>Duration: 90 mins</p>
+
+      </div>
+    </section>
+
+    <section class="slide" data-slide="2">
+      <div class="slide-content">
+        <h2>Agenda</h2>
+
+<ul class="diamond-list">
+<li><span class="li-content">Product Update</span></li>
+<li><span class="li-content">Customer Update</span></li>
+<li><span class="li-content">Revenue & Pricing</span></li>
+<li><span class="li-content">Go-To-Market Plan</span></li>
+<li><span class="li-content">Competitive Landscape</span></li>
+<li><span class="li-content">Team Update</span></li>
+<li><span class="li-content">Financial Overview</span></li>
+<li><span class="li-content">Next Fundraise Planning</span></li>
+<li><span class="li-content">Board Approvals</span></li>
+</ul>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="3">
+      <div class="slide-content">
+        <h2>Product Update — Quarterly Roadmap</h2>
+
+
+<div class="product-timeline-wrapper">
+  <div class="product-timeline">
+    <div class="timeline-row">
+      <div class="timeline-label">Functionalities</div>
+      <div class="timeline-quarters">
+        <div class="quarter completed">
+          <div class="q-header">Q1-Q4 '25 ✓</div>
+          <ul>
+            <li>Chat + Workflows</li>
+            <li>Basic Visualizations</li>
+            <li>Glossary</li>
+          </ul>
+        </div>
+        <div class="quarter current">
+          <div class="q-header">Q1 '26</div>
+          <ul>
+            <li>Deterministic Insights</li>
+            <li>Data Flow Views</li>
+          </ul>
+        </div>
+        <div class="quarter planned">
+          <div class="q-header">Q2-Q4 '26</div>
+          <ul>
+            <li>Horizontal Insights</li>
+            <li>Feature Requests</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-label">Core Capabilities</div>
+      <div class="timeline-quarters">
+        <div class="quarter completed">
+          <div class="q-header">Q1-Q4 '25 ✓</div>
+          <ul>
+            <li>Dependency Graph</li>
+            <li>LLM & Agentic Mgmt</li>
+            <li>User Management</li>
+          </ul>
+        </div>
+        <div class="quarter current">
+          <div class="q-header">Q1 '26</div>
+          <ul>
+            <li>Graph Refactor</li>
+            <li>Control Flows</li>
+          </ul>
+        </div>
+        <div class="quarter planned">
+          <div class="q-header">Q2-Q4 '26</div>
+          <ul>
+            <li>Advanced Analytics</li>
+            <li>API Extensions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-label">Infrastructure</div>
+      <div class="timeline-quarters">
+        <div class="quarter completed">
+          <div class="q-header">Q1-Q4 '25 ✓</div>
+          <ul>
+            <li>Cloud Deployment</li>
+            <li>On-Prem OpenShift</li>
+            <li>K8s Deployment</li>
+          </ul>
+        </div>
+        <div class="quarter current">
+          <div class="q-header">Q1 '26</div>
+          <ul>
+            <li>SOC 2 Prep</li>
+            <li>Security Hardening</li>
+          </ul>
+        </div>
+        <div class="quarter planned">
+          <div class="q-header">Q2-Q4 '26</div>
+          <ul>
+            <li>SOC 2 Certification</li>
+            <li>AWS Marketplace</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="product-insight">
+    <div class="insight-icon">💡</div>
+    <div class="insight-text">
+      <strong>Key Insight:</strong> The core challenge with modern AI tools is the <em>lack of trust</em> in their outputs. 
+<p>Tweezr's <span class="highlight">deterministic functionalities</span> bridge the gap — combining AI power with verifiable,</p>
+<p>explainable results that enterprises can rely on.</p>
+    </div>
+  </div>
+</div>
+
+
+      </div>
+    </section>
+
+    <section class="slide" data-slide="4">
+      <div class="slide-content">
+        <h2>Customer Update — Sales Funnel</h2>
+
+
+<div class="funnel-full-layout">
+  <div class="funnel-3d-main-full">
+    <svg viewBox="0 0 720 500" class="funnel-svg-full">
+      <!-- Funnel shape with gradient -->
+      <defs>
+        <linearGradient id="funnelGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#1a5a52;stop-opacity:1" />
+          <stop offset="50%" style="stop-color:#4eedc4;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#1a5a52;stop-opacity:1" />
+        </linearGradient>
+        <linearGradient id="funnelTop" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#2a9d8f;stop-opacity:1" />
+          <stop offset="50%" style="stop-color:#5df5d0;stop-opacity:1" />
+          <stop offset="100%" style="stop-color:#2a9d8f;stop-opacity:1" />
+        </linearGradient>
+      </defs>
+
+      <!-- Stage 1: Early Conversations (widest) -->
+      <path d="M 10 30 L 710 30 L 650 115 L 70 115 Z" fill="url(#funnelGrad)" stroke="#0d3333" stroke-width="2"/>
+      <ellipse cx="360" cy="30" rx="350" ry="25" fill="url(#funnelTop)" stroke="#0d3333" stroke-width="1"/>
+      <rect x="235" y="42" width="250" height="22" rx="4" fill="rgba(10,42,42,0.85)"/>
+      <text x="360" y="58" text-anchor="middle" fill="#4eedc4" font-size="14" font-weight="600">Early Conversations (50+)</text>
+      <!-- Logos row for Early Conversations -->
+      <foreignObject x="160" y="68" width="400" height="42">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="funnel-logos-row">
+          <img src="logos/ing.png" class="funnel-logo-md" alt="ING">
+          <img src="logos/morgan_stanley.png" class="funnel-logo-md" alt="Morgan Stanley">
+          <img src="logos/hsbc.png" class="funnel-logo-md" alt="HSBC">
+          <img src="logos/citi.png" class="funnel-logo-md" alt="Citi">
+          <span class="more-text-lg">+40</span>
+        </div>
+      </foreignObject>
+
+      <!-- Stage 2: Evaluation/POC -->
+      <path d="M 70 115 L 650 115 L 570 200 L 150 200 Z" fill="url(#funnelGrad)" stroke="#0d3333" stroke-width="2"/>
+      <text x="360" y="145" text-anchor="middle" fill="#0a2a2a" font-size="13" font-weight="600">Evaluation / POC (2)</text>
+      <!-- Logos for Evaluation -->
+      <foreignObject x="210" y="155" width="300" height="42">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="funnel-logos-row">
+          <img src="logos/harel.png" class="funnel-logo-md" alt="Harel">
+          <span class="logo-with-question"><img src="logos/phoenix.png" class="funnel-logo-md" alt="Phoenix"><span class="q-mark">?</span></span>
+        </div>
+      </foreignObject>
+
+      <!-- Stage 3: Pilot/Deployment -->
+      <path d="M 150 200 L 570 200 L 480 290 L 240 290 Z" fill="url(#funnelGrad)" stroke="#0d3333" stroke-width="2"/>
+      <text x="360" y="230" text-anchor="middle" fill="#0a2a2a" font-size="13" font-weight="600">Pilot / Deployment (4)</text>
+      <!-- Logos for Pilot -->
+      <foreignObject x="200" y="245" width="320" height="42">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="funnel-logos-row">
+          <img src="logos/hapoalim.png" class="funnel-logo-md" alt="Hapoalim">
+          <img src="logos/allfunds.png" class="funnel-logo-md" alt="Allfunds">
+          <img src="logos/alphabank.png" class="funnel-logo-md" alt="Alphabank">
+          <span class="logo-with-question"><img src="logos/discount.png" class="funnel-logo-md" alt="Discount"><span class="q-mark">?</span></span>
+        </div>
+      </foreignObject>
+
+      <!-- Stage 4: Commercial -->
+      <path d="M 240 290 L 480 290 L 420 380 L 300 380 Z" fill="url(#funnelGrad)" stroke="#0d3333" stroke-width="2"/>
+      <text x="360" y="320" text-anchor="middle" fill="#0a2a2a" font-size="12" font-weight="600">Commercial (1)</text>
+      <!-- Logo for Commercial -->
+      <foreignObject x="300" y="335" width="120" height="40">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="funnel-logos-row">
+          <img src="logos/leumi.png" class="funnel-logo-md" alt="Leumi">
+        </div>
+      </foreignObject>
+
+      <!-- Stage 5: Closed Won (bottom section) -->
+      <path d="M 300 380 L 420 380 L 400 440 L 360 480 L 320 440 Z" fill="#10b981" stroke="#059669" stroke-width="2"/>
+      <text x="360" y="405" text-anchor="middle" fill="white" font-size="11" font-weight="600">Closed Won</text>
+      <text x="360" y="425" text-anchor="middle" fill="white" font-size="18" font-weight="700">1</text>
+      <!-- Logo for Closed Won -->
+      <foreignObject x="310" y="438" width="100" height="38">
+        <div xmlns="http://www.w3.org/1999/xhtml" class="funnel-logos-row">
+          <img src="logos/mizrahi.png" class="funnel-logo-md" alt="Mizrahi">
+        </div>
+      </foreignObject>
+    </svg>
+  </div>
+
+  <div class="funnel-footer-info">
+    <div class="funnel-footer-item lost-item">
+      <span class="footer-label">Closed Lost:</span>
+      <img src="logos/clal.png" class="footer-logo" alt="Clal">
+      <img src="logos/abn_amro.png" class="footer-logo" alt="ABN AMRO">
+    </div>
+    <div class="funnel-footer-item goal-item">
+      <span>🎯 Goal: &lt;6 Month Sales Cycle</span>
+    </div>
+  </div>
+</div>
+
+
+      </div>
+    </section>
+
+    <section class="slide" data-slide="5">
+      <div class="slide-content">
+        <h2>Customer Update — Sales Pipeline Timeline (2025)</h2>
+
+<table class="">
+<thead>
+<tr>
+<th>Client</th>
+<th>Jan</th>
+<th>Feb</th>
+<th>Mar</th>
+<th>Apr</th>
+<th>May</th>
+<th>Jun</th>
+<th>Jul</th>
+<th>Aug</th>
+<th>Sep</th>
+<th>Oct</th>
+<th>Nov</th>
+<th>Dec</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🇮🇱🏦 <strong>Leumi</strong></td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-pilot">&nbsp;</td>
+<td class="cell-pilot">&nbsp;</td>
+<td class="cell-pilot">&nbsp;</td>
+<td class="cell-pilot">&nbsp;</td>
+<td class="cell-pilot">&nbsp;</td>
+<td class="cell-pilot">&nbsp;</td>
+<td class="cell-pilot">&nbsp;</td>
+<td class="cell-pilot">&nbsp;</td>
+<td class="cell-commercial">&nbsp;</td>
+<td class="cell-commercial">&nbsp;</td>
+<td>Commercial proof point</td>
+</tr>
+<tr>
+<td>🇮🇱🏦 <strong>Hapoalim</strong></td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-poc">&nbsp;</td>
+<td class="cell-poc">&nbsp;</td>
+<td>Long hold before ramp</td>
+</tr>
+<tr>
+<td>🇮🇱🏦 <strong>Mizrahi</strong></td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-poc">&nbsp;</td>
+<td class="cell-pilot">&nbsp;</td>
+<td class="cell-commercial">&nbsp;</td>
+<td class="cell-commercial">&nbsp;</td>
+<td class="cell-commercial">&nbsp;</td>
+<td>Closing</td>
+</tr>
+<tr>
+<td>🇮🇱🛡️ <strong>Harel</strong></td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-poc">&nbsp;</td>
+<td class="cell-poc">&nbsp;</td>
+<td>Moving to POC</td>
+</tr>
+<tr>
+<td>🇪🇸🏦 <strong>Allfunds</strong></td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-pilot">&nbsp;</td>
+<td class="cell-pilot">&nbsp;</td>
+<td class="cell-pilot">&nbsp;</td>
+<td>Via Ambassador</td>
+</tr>
+<tr>
+<td>🇬🇷🏦 <strong>Alphabank</strong></td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-pilot">&nbsp;</td>
+<td class="cell-pilot">&nbsp;</td>
+<td class="cell-pilot">&nbsp;</td>
+<td>Stuck on security</td>
+</tr>
+<tr>
+<td>🇮🇱🏦 <strong>Discount</strong></td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-poc">&nbsp;</td>
+<td class="cell-poc">&nbsp;</td>
+<td class="cell-poc">&nbsp;</td>
+<td>On hold</td>
+</tr>
+<tr>
+<td>🇮🇱🛡️ <strong>Phoenix</strong></td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-poc">&nbsp;</td>
+<td class="cell-poc">&nbsp;</td>
+<td class="cell-poc">&nbsp;</td>
+<td>On hold</td>
+</tr>
+<tr>
+<td>🇺🇸🏦 <strong>Morgan Stanley</strong></td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td>Warm lead</td>
+</tr>
+<tr>
+<td>🇳🇱🏦 <strong>ING</strong></td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td>Belgium program</td>
+</tr>
+<tr>
+<td>🇩🇪🏦 <strong>Deutsche Bank</strong></td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-initial">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td class="cell-empty">&nbsp;</td>
+<td>Early conversations</td>
+</tr>
+</tbody>
+</table><strong>Legend:</strong> 🏦 Bank · 🛡️ Insurance | ⬜ Initial → 🟠 POC → 🔵 Pilot → 🟣 Commercial → 🟢 Ongoing
+
+      </div>
+    </section>
+
+    <section class="slide" data-slide="6">
+      <div class="slide-content">
+        <h2>Revenue & Pricing</h2>
+
+<h3>2026 Revenue Projection</h3>
+
+<table class="">
+<thead>
+<tr>
+<th>Customer</th>
+<th>Start Date</th>
+<th>Year 1</th>
+<th>Year 2</th>
+<th>Contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mizrahi</strong></td>
+<td>Jan 2026</td>
+<td>$100K</td>
+<td>$200K</td>
+<td>12 months</td>
+</tr>
+<tr>
+<td><strong>Leumi</strong></td>
+<td>Mar 2026</td>
+<td>$200K</td>
+<td>$200K</td>
+<td>12 months</td>
+</tr>
+<tr>
+<td><strong>TBD</strong></td>
+<td>Jun 2026</td>
+<td>$200K</td>
+<td>$200K</td>
+<td>12 months</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td>—</td>
+<td><strong>$500K</strong></td>
+<td><strong>$600K</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table><strong>Pricing Approach</strong>
+
+<ul class="diamond-list">
+<li><span class="li-content"><strong>Per-LOC Model:</strong> 1.3¢ per line of code — competitive with SonarQube, significantly below CAST (2.4-3¢) and Blu Age (10¢+)</span></li>
+<li><span class="li-content"><strong>Partner Discounts:</strong> Multi-year ramping structure (e.g., 65% → 55% → 40% off over 3 years)</span></li>
+<li><span class="li-content"><strong>Land & Expand:</strong> Start with design partner pricing, expand as coverage grows (60M+ LOC potential at Leumi alone)</span></li>
+</ul>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="7">
+      <div class="slide-content">
+        <h2>Go-To-Market Plan 2026</h2>
+
+
+<div class="gtm-layout">
+  <div class="gtm-conferences">
+    <h3>📅 Conferences & Events</h3>
+    <div class="conf-vertical">
+      <div class="conf-row">
+        <div class="conf-date">Jan 28</div>
+        <div class="conf-info">
+          <div class="conf-name">🇬🇷 InsurTech Greece</div>
+          <div class="conf-budget">$3K</div>
+        </div>
+      </div>
+      <div class="conf-row">
+        <div class="conf-date">Feb 10-11</div>
+        <div class="conf-info">
+          <div class="conf-name">🇬🇧 Finovate Europe</div>
+          <div class="conf-budget">$6K</div>
+        </div>
+      </div>
+      <div class="conf-row">
+        <div class="conf-date">Feb 12</div>
+        <div class="conf-info">
+          <div class="conf-name">🇬🇧 AI for Insurance</div>
+          <div class="conf-budget">$3K</div>
+        </div>
+      </div>
+      <div class="conf-row">
+        <div class="conf-date">Mar 5</div>
+        <div class="conf-info">
+          <div class="conf-name">🇳🇱 EDFC Amsterdam</div>
+          <div class="conf-budget">$3K</div>
+        </div>
+      </div>
+      <div class="conf-row highlight">
+        <div class="conf-date">Jun 2-4</div>
+        <div class="conf-info">
+          <div class="conf-name">🇳🇱 Money20/20 Europe</div>
+          <div class="conf-budget">$17K</div>
+        </div>
+      </div>
+      <div class="conf-row">
+        <div class="conf-date">Sep</div>
+        <div class="conf-info">
+          <div class="conf-name">🇺🇸 Finovate Fall NYC</div>
+          <div class="conf-budget">$9K</div>
+        </div>
+      </div>
+      <div class="conf-total">Total: ~$41K</div>
+    </div>
+  </div>
+
+  <div class="gtm-right">
+    <div class="gtm-box sales-box">
+      <h3>👥 Sales Team</h3>
+      <div class="hire-item">
+        <span class="hire-role">🇬🇧 UK Account Executive</span>
+        <span class="hire-status searching">Searching</span>
+      </div>
+      <div class="hire-item">
+        <span class="hire-role">🇩🇪 DACH Account Executive</span>
+        <span class="hire-status confirmed">Confirmed</span>
+      </div>
+      <div class="sales-costs">
+        <div class="cost-row">
+          <span class="cost-label">Base + Bonus (each):</span>
+          <span class="cost-value">~$120K + $120K</span>
+        </div>
+        <div class="cost-row">
+          <span class="cost-label">Monthly cost:</span>
+          <span class="cost-value">$20-40K/mo</span>
+        </div>
+      </div>
+      <div class="sales-quota">
+        <div class="quota-header">📊 Quota Targets</div>
+        <div class="quota-row">
+          <span class="quota-label">Year 1:</span>
+          <span class="quota-value">€750K</span>
+        </div>
+        <div class="quota-row">
+          <span class="quota-label">Year 2+:</span>
+          <span class="quota-value">€1.5M</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gtm-box marketing-box">
+      <h3>📣 Marketing</h3>
+      <div class="agency-header">
+        <span class="agency-name">Pathway</span>
+        <span class="agency-type">Expert Agency Partner</span>
+      </div>
+      <div class="agency-services">
+        <span class="service-tag">Content</span>
+        <span class="service-tag">Website</span>
+        <span class="service-tag">Whitepapers</span>
+        <span class="service-tag">LinkedIn</span>
+        <span class="service-tag">Campaigns</span>
+      </div>
+      <div class="agency-cost">~$5.5K/month</div>
+    </div>
+  </div>
+</div>
+
+
+      </div>
+    </section>
+
+    <section class="slide" data-slide="8">
+      <div class="slide-content">
+        <h2>Competitive Landscape</h2>
+
+<h3>Value Proposition Comparison</h3>
+
+<table class="competitive-table">
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Copilot</th>
+<th>MS0</th>
+<th class="tweezr-col"><strong>TWEEZR</strong></th>
+<th>CAST / Swimm</th>
+<th>AWS Transform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Category</strong></td>
+<td>AI Dev Assistant</td>
+<td>Legacy AI Agent</td>
+<td class="tweezr-col"><strong>Safe Legacy Change</strong></td>
+<td>Code Mapping</td>
+<td>Migration Programs</td>
+</tr>
+<tr>
+<td><strong>Primary Users</strong></td>
+<td>Developers</td>
+<td>Legacy devs</td>
+<td class="tweezr-col"><strong>Analysts + Tech leads</strong></td>
+<td>Architects</td>
+<td>Transformation leads</td>
+</tr>
+<tr>
+<td><strong>AI Capabilities</strong></td>
+<td>⭐⭐⭐⭐⭐</td>
+<td>⭐⭐⭐⭐⭐</td>
+<td class="tweezr-col"><strong>⭐⭐⭐⭐⭐</strong></td>
+<td>⭐⭐</td>
+<td>⭐⭐</td>
+</tr>
+<tr>
+<td><strong>Deterministic</strong></td>
+<td>⭐</td>
+<td>⭐</td>
+<td class="tweezr-col"><strong>⭐⭐⭐⭐</strong></td>
+<td>⭐⭐⭐⭐⭐</td>
+<td>⭐⭐⭐⭐</td>
+</tr>
+</tbody>
+</table>### Competitive Sales Encounters
+
+<table class="competitive-table">
+<thead>
+<tr>
+<th>Client</th>
+<th>Copilot</th>
+<th>MS0</th>
+<th class="tweezr-col"><strong>TWEEZR</strong></th>
+<th>CAST / Swimm</th>
+<th>AWS Transform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kyndryl</strong></td>
+<td>✓</td>
+<td>—</td>
+<td class="tweezr-col"><strong>—</strong></td>
+<td>✓</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Leumi</strong></td>
+<td>✓</td>
+<td>✓</td>
+<td class="tweezr-col"><strong>✓</strong></td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><strong>Mizrahi</strong></td>
+<td>✓</td>
+<td>✓</td>
+<td class="tweezr-col"><strong>✓</strong></td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><strong>Allfunds</strong></td>
+<td>—</td>
+<td>—</td>
+<td class="tweezr-col"><strong>✓</strong></td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="9">
+      <div class="slide-content">
+        <h2>Notable Conversations</h2>
+
+<h3>High-Value Prospects & Strategic Discussions</h3>
+
+<ul class="diamond-list">
+<li><span class="li-content"><strong>Kyndryl</strong> — Super excited about our overall story. They position Tweezr alongside <strong>CAST</strong> and <strong>Swimm.io</strong> as key solutions in the legacy modernization market. Strong potential for partnership and joint go-to-market.</span></li>
+</ul>
+<ul class="diamond-list">
+<li><span class="li-content"><strong>Morgan Stanley</strong> — Their <a href="https://www.wsj.com/articles/how-morgan-stanley-tackled-one-of-codings-toughest-problems-4f465959" target="_blank">"COBOL Cowboys"</a> team made headlines with their internal legacy modernization effort. After connecting, their team confirmed Tweezr is ahead of what they've built in-house and could complement their approach nicely.</span></li>
+</ul>
+<ul class="diamond-list">
+<li><span class="li-content"><strong>ING</strong> — Engaging multiple parts of the organization to find the right entry point. Found a potential opening in Belgium, where they're starting a 7-year core system replacement program (~€100Ms). May enter alongside Kyndryl or HCL who are competing for chunks of that program.</span></li>
+</ul>
+<ul class="diamond-list">
+<li><span class="li-content"><strong>Red Hat</strong> — Conversations around fully on-premise deployment of our solution, opening potential for enterprise customers with strict data sovereignty requirements.</span></li>
+</ul>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="10">
+      <div class="slide-content">
+        <h2>Team Update</h2>
+
+
+<div class="team-layout">
+  <div class="team-chart">
+    <h3>Headcount Growth</h3>
+    <div class="hc-chart-v">
+
+      <div class="hc-col">
+        <div class="hc-total-top">6</div>
+        <div class="hc-bar-wrapper">
+          <div class="hc-bar-v" style="height: 37.5%; opacity: 1;">
+            <div class="hc-contractors-v" style="flex: 3;">3</div>
+            <div class="hc-rd-v" style="flex: 2;">2</div>
+            <div class="hc-gtm-v" style="flex: 1;">1</div>
+          </div>
+        </div>
+        <div class="hc-label-v">25Q1</div>
+      </div>
+      <div class="hc-col">
+        <div class="hc-total-top">7</div>
+        <div class="hc-bar-wrapper">
+          <div class="hc-bar-v" style="height: 43.75%; opacity: 1;">
+            <div class="hc-contractors-v" style="flex: 3;">3</div>
+            <div class="hc-rd-v" style="flex: 3;">3</div>
+            <div class="hc-gtm-v" style="flex: 1;">1</div>
+          </div>
+        </div>
+        <div class="hc-label-v">25Q2</div>
+      </div>
+      <div class="hc-col">
+        <div class="hc-total-top">9</div>
+        <div class="hc-bar-wrapper">
+          <div class="hc-bar-v" style="height: 56.25%; opacity: 1;">
+            <div class="hc-contractors-v" style="flex: 3;">3</div>
+            <div class="hc-rd-v" style="flex: 4;">4</div>
+            <div class="hc-gtm-v" style="flex: 2;">2</div>
+          </div>
+        </div>
+        <div class="hc-label-v">25Q3</div>
+      </div>
+      <div class="hc-col">
+        <div class="hc-total-top">9</div>
+        <div class="hc-bar-wrapper">
+          <div class="hc-bar-v" style="height: 56.25%; opacity: 1;">
+            <div class="hc-contractors-v" style="flex: 3;">3</div>
+            <div class="hc-rd-v" style="flex: 4;">4</div>
+            <div class="hc-gtm-v" style="flex: 2;">2</div>
+          </div>
+        </div>
+        <div class="hc-label-v">25Q4</div>
+      </div>
+      <div class="hc-col">
+        <div class="hc-total-top">13</div>
+        <div class="hc-bar-wrapper">
+          <div class="hc-bar-v" style="height: 81.25%; opacity: 1;">
+            <div class="hc-contractors-v" style="flex: 3;">3</div>
+            <div class="hc-rd-v" style="flex: 7;">7</div>
+            <div class="hc-gtm-v" style="flex: 3;">3</div>
+          </div>
+        </div>
+        <div class="hc-label-v">26Q1</div>
+      </div>
+      <div class="hc-col">
+        <div class="hc-total-top">15</div>
+        <div class="hc-bar-wrapper">
+          <div class="hc-bar-v" style="height: 93.75%; opacity: 0.45;">
+            <div class="hc-contractors-v" style="flex: 3;">3</div>
+            <div class="hc-rd-v" style="flex: 8;">8</div>
+            <div class="hc-gtm-v" style="flex: 4;">4</div>
+          </div>
+        </div>
+        <div class="hc-label-v">26Q2 <span class="fc-badge">FC</span></div>
+      </div>
+      <div class="hc-col">
+        <div class="hc-total-top">15</div>
+        <div class="hc-bar-wrapper">
+          <div class="hc-bar-v" style="height: 93.75%; opacity: 0.45;">
+            <div class="hc-contractors-v" style="flex: 3;">3</div>
+            <div class="hc-rd-v" style="flex: 8;">8</div>
+            <div class="hc-gtm-v" style="flex: 4;">4</div>
+          </div>
+        </div>
+        <div class="hc-label-v">26Q3 <span class="fc-badge">FC</span></div>
+      </div>
+      <div class="hc-col">
+        <div class="hc-total-top">16</div>
+        <div class="hc-bar-wrapper">
+          <div class="hc-bar-v" style="height: 100.0%; opacity: 0.45;">
+            <div class="hc-contractors-v" style="flex: 3;">3</div>
+            <div class="hc-rd-v" style="flex: 9;">9</div>
+            <div class="hc-gtm-v" style="flex: 4;">4</div>
+          </div>
+        </div>
+        <div class="hc-label-v">26Q4 <span class="fc-badge">FC</span></div>
+      </div>
+    </div>
+    <div class="hc-legend">
+      <span><span class="dot rd"></span>R&D</span>
+      <span><span class="dot gtm"></span>GTM & Ops</span>
+      <span><span class="dot contractors"></span>Contractors</span>
+      <span><span class="dot forecast"></span>Forecast (FC)</span>
+    </div>
+  </div>
+
+  <div class="team-roster">
+    <div class="roster-section roster-summary">
+      <h4>📊 Team Summary — Feb 2026</h4>
+      <div class="summary-stats">
+        <div class="stat-item"><span class="stat-label">R&D:</span> <span class="stat-value">7 FTE</span></div>
+        <div class="stat-item"><span class="stat-label">GTM:</span> <span class="stat-value">3 FTE</span></div>
+        <div class="stat-item"><span class="stat-label">Contractors:</span> <span class="stat-value">3</span></div>
+        <div class="stat-item stat-total"><span class="stat-label">Total:</span> <span class="stat-value">13</span></div>
+      </div>
+    </div>
+    <div class="roster-section">
+      <h4>🇮🇱 Israel — R&D</h4>
+      <div class="roster-names">
+        <span>Ohad Zadok <em>CTO</em></span>
+        <span>Barak Argaman <em>VP Product</em></span>
+        <span>Tsah Weiss <em>Backend</em></span>
+        <span>Berry Ventura Lev <em>FS Dev</em></span>
+        <span>Shahar Sirotkin <em>Backend</em></span>
+        <span>Ben Nachmias <em>Mainframe</em></span>
+      </div>
+    </div>
+    <div class="roster-section">
+      <h4>🇪🇺 Europe — GTM</h4>
+      <div class="roster-names">
+        <span>Ohad Kotler <em>CEO</em></span>
+        <span>Tomer Shefi <em>Biz Ops</em></span>
+        <span>TBD <em>AE DACH</em></span>
+      </div>
+    </div>
+    <div class="roster-section">
+      <h4>📍 Contractors (3)</h4>
+      <div class="roster-names contractors">
+        <span>2× Backend (Remote)</span>
+        <span>1× SDR (Remote)</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+      </div>
+    </section>
+
+    <section class="slide" data-slide="11">
+      <div class="slide-content">
+        <h2>Financial Overview</h2>
+
+<div class="finance-layout"><div class="finance-left">
+
+<h3>Cash Outflow Total ($K)</h3>
+
+
+<div class="chart-container">
+  <svg viewBox="0 0 550 220" class="burn-chart">
+    <!-- Y-axis labels -->
+    <text x="40" y="25" text-anchor="end" fill="#b8d4d4" font-size="10">$250K</text>
+    <text x="40" y="65" text-anchor="end" fill="#b8d4d4" font-size="10">$200K</text>
+    <text x="40" y="105" text-anchor="end" fill="#b8d4d4" font-size="10">$150K</text>
+    <text x="40" y="145" text-anchor="end" fill="#b8d4d4" font-size="10">$100K</text>
+    <text x="40" y="185" text-anchor="end" fill="#b8d4d4" font-size="10">$0</text>
+
+    <!-- Grid lines -->
+    <line x1="45" y1="20" x2="550" y2="20" stroke="#2a4a4a" stroke-dasharray="4"/>
+    <line x1="45" y1="60" x2="550" y2="60" stroke="#2a4a4a" stroke-dasharray="4"/>
+    <line x1="45" y1="100" x2="550" y2="100" stroke="#2a4a4a" stroke-dasharray="4"/>
+    <line x1="45" y1="140" x2="550" y2="140" stroke="#2a4a4a" stroke-dasharray="4"/>
+    <line x1="45" y1="180" x2="550" y2="180" stroke="#2a4a4a"/>
+
+    <!-- Bars -->
+    <rect x="50" y="100.64" width="40" height="79.36" fill="#4eedc4" rx="4"/><rect x="100" y="107.03999999999999" width="40" height="72.96000000000001" fill="#4eedc4" rx="4"/><rect x="150" y="110.88" width="40" height="69.12" fill="#4eedc4" rx="4"/><rect x="200" y="119.2" width="40" height="60.8" fill="#4eedc4" rx="4"/><rect x="250" y="66.72" width="40" height="113.28" fill="#2a9d8f" rx="4"/><rect x="300" y="75.03999999999999" width="40" height="104.96000000000001" fill="#2a9d8f" rx="4"/><rect x="350" y="55.19999999999999" width="40" height="124.80000000000001" fill="#2a9d8f" rx="4"/><rect x="400" y="47.52000000000001" width="40" height="132.48" fill="#2a9d8f" rx="4"/><rect x="450" y="50.079999999999984" width="40" height="129.92000000000002" fill="#2a9d8f" rx="4"/><rect x="500" y="50.079999999999984" width="40" height="129.92000000000002" fill="#2a9d8f" rx="4"/>
+
+    <!-- Values -->
+    <text x="70.0" y="95.64" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="500">$124K</text><text x="120.0" y="102.03999999999999" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="500">$114K</text><text x="170.0" y="105.88" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="500">$108K</text><text x="220.0" y="114.2" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="500">$95K</text><text x="270.0" y="61.72" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="500">$177K</text><text x="320.0" y="70.03999999999999" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="500">$164K</text><text x="370.0" y="50.19999999999999" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="500">$195K</text><text x="420.0" y="42.52000000000001" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="500">$207K</text><text x="470.0" y="45.079999999999984" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="500">$203K</text><text x="520.0" y="45.079999999999984" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="500">$203K</text>
+
+    <!-- Labels -->
+    <text x="70.0" y="205" text-anchor="middle" fill="#b8d4d4" font-size="9">Sep</text><text x="120.0" y="205" text-anchor="middle" fill="#b8d4d4" font-size="9">Oct</text><text x="170.0" y="205" text-anchor="middle" fill="#b8d4d4" font-size="9">Nov</text><text x="220.0" y="205" text-anchor="middle" fill="#b8d4d4" font-size="9">Dec</text><text x="270.0" y="205" text-anchor="middle" fill="#b8d4d4" font-size="9">Jan</text><text x="320.0" y="205" text-anchor="middle" fill="#b8d4d4" font-size="9">Feb</text><text x="370.0" y="205" text-anchor="middle" fill="#b8d4d4" font-size="9">Mar</text><text x="420.0" y="205" text-anchor="middle" fill="#b8d4d4" font-size="9">Apr</text><text x="470.0" y="205" text-anchor="middle" fill="#b8d4d4" font-size="9">May</text><text x="520.0" y="205" text-anchor="middle" fill="#b8d4d4" font-size="9">Jun</text>
+  </svg>
+  <div class="chart-legend">
+    <span class="legend-item"><span class="legend-color" style="background:#4eedc4"></span>Actual</span>
+    <span class="legend-item"><span class="legend-color" style="background:#2a9d8f"></span>Projected</span>
+  </div>
+  <div class="chart-footnote">* Excludes one-off legal costs of $45K in Jan '26 (round closings)</div>
+</div>
+
+
+</div><div class="finance-right">
+
+
+<div class="runway-widget">
+  <h3>Runway <span class="runway-asof">(as of today)</span></h3>
+  <div class="runway-content">
+    <div class="runway-number">15</div>
+    <div class="runway-unit">mth</div>
+  </div>
+  <div class="runway-end">
+    <span class="end-label">End of Cash:</span>
+    <span class="end-date">4/30/2027</span>
+  </div>
+</div>
+
+
+<h3>Cash Position</h3>
+
+<ul class="diamond-list">
+<li><span class="li-content"><strong>Total Cash (Dec 31, 2025):</strong> ~$2.9M</span></li>
+<li><span class="li-content">Checking: ~$0.9M</span></li>
+<li><span class="li-content">Term Deposits: ~$2.0M</span></li>
+<li><span class="li-content"><strong>Q4'25 Cash Outflow:</strong> ~$317K</span></li>
+<li><span class="li-content"><strong>Avg Monthly Outflow (Q4):</strong> ~$106K</span></li>
+</ul>
+</div></div>
+
+<h3>Monthly Breakdown — Q4'25 Average (Cash Basis)</h3>
+
+<table class="">
+<thead>
+<tr>
+<th>Category</th>
+<th>Payroll</th>
+<th>Other</th>
+<th><strong>Total</strong></th>
+<th><strong>% of OpEx</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R&D</strong></td>
+<td>$34K</td>
+<td>$19K</td>
+<td><strong>$53K</strong></td>
+<td>50%</td>
+</tr>
+<tr>
+<td><strong>S&M</strong></td>
+<td>$14K</td>
+<td>$8K</td>
+<td><strong>$22K</strong></td>
+<td>21%</td>
+</tr>
+<tr>
+<td><strong>G&A</strong></td>
+<td>$6K</td>
+<td>$25K</td>
+<td><strong>$31K</strong></td>
+<td>29%</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>$54K</strong></td>
+<td><strong>$52K</strong></td>
+<td><strong>$106K</strong></td>
+<td>100%</td>
+</tr>
+</tbody>
+</table>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="12">
+      <div class="slide-content">
+        <h2>Next Fundraise Planning — H2 2026</h2>
+
+<strong>Target:</strong> Raise ~$10M Series A in H2 2026
+
+<h3>What We <em>Likely</em> Need to Prove Before Raising</h3>
+
+<table class="">
+<thead>
+<tr>
+<th>Milestone</th>
+<th>Target</th>
+<th>Why It Matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Paying Enterprise Customers</strong></td>
+<td>2-3</td>
+<td>Proves product-market fit</td>
+</tr>
+<tr>
+<td><strong>ARR</strong></td>
+<td>$1-2M</td>
+<td>Revenue traction</td>
+</tr>
+<tr>
+<td><strong>Shortened Sales Cycle</strong></td>
+<td><6 months</td>
+<td>Shows scalable GTM</td>
+</tr>
+<tr>
+<td><strong>Repeatable Deployment</strong></td>
+<td>On-prem + cloud</td>
+<td>Shows operational maturity</td>
+</tr>
+</tbody>
+</table><strong>Fundraise Timing Options</strong>
+
+<table class="">
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Timing</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Series A</strong></td>
+<td>Q3-Q4 2026</td>
+<td>With 2-3 customers, clear metrics</td>
+</tr>
+<tr>
+<td><strong>Delayed</strong></td>
+<td>Q1 2027</td>
+<td>If need more proof points</td>
+</tr>
+</tbody>
+</table>
+      </div>
+    </section>
+
+    <section class="slide" data-slide="13">
+      <div class="slide-content">
+        <h2>Board Approvals</h2>
+
+<h3>1. Inter-Company Distribution & Services Agreement <em>(LegacyAI Ltd. ↔ LegacyAI B.V.)</em></h3>
+
+<ul class="diamond-list">
+<li><span class="li-content">Formalizes parent-subsidiary operating model with distribution & services responsibilities</span></li>
+<li><span class="li-content">Arm's-length, transfer-pricing–compliant; IP remains fully owned by LegacyAI Ltd.</span></li>
+</ul>
+<strong>Action:</strong> Approve Agreement
+
+<h3>2. 2025 Share Option Plan</h3>
+
+<ul class="diamond-list">
+<li><span class="li-content">Previously approved and executed — included for completeness</span></li>
+</ul>
+<strong>Action:</strong> None (FYI)
+
+<h3>3. Mizrahi-Tefahot Contract</h3>
+
+<ul class="diamond-list">
+<li><span class="li-content">Commercial agreement including option for SAFE: Bank has 1 year to invest ₪1M (~$300K) at next round valuation</span></li>
+</ul>
+<strong>Action:</strong> Approve Contract
+
+      </div>
+    </section>
+
+    <section class="slide" data-slide="14">
+      <div class="slide-content">
+        <h2>Summary & Next Steps</h2>
+
+<h3>Key Priorities Until Next Board Meeting</h3>
+
+<ul class="diamond-list">
+<li><span class="li-content">Convert Leumi & Mizrachi → signed commercial agreements</span></li>
+<li><span class="li-content">Define and implement sales cycle tracking</span></li>
+<li><span class="li-content">Execute Q1 marketing plan within budget envelope</span></li>
+</ul>
+<h3>Discussion Summary</h3>
+
+<ul class="diamond-list">
+<li><span class="li-content">[ ] Budget scenario selection: Conservative vs. Aggressive?</span></li>
+<li><span class="li-content">[ ] Sales cycle definition approach?</span></li>
+<li><span class="li-content">[ ] Fundraise timing preference?</span></li>
+</ul>
+<strong>Next board meeting:</strong> March 16, 2026 (Q1/26)
+
+      </div>
+    </section>
+
+    <section class="slide closing-slide" data-slide="15">
+      <div class="slide-content">
+        <h2>Thank You</h2>
+
+<p>Questions & Discussion</p>
+
+      </div>
+    </section>
+
+</body>
+</html>

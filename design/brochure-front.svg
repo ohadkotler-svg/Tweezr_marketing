@@ -1,0 +1,350 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" width="1500" height="1000">
+  <defs>
+    <!-- Background gradients -->
+    <linearGradient id="sageBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4dfd6"/>
+      <stop offset="100%" stop-color="#c5d5c8"/>
+    </linearGradient>
+    <linearGradient id="midBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8e3da"/>
+      <stop offset="100%" stop-color="#cddacf"/>
+    </linearGradient>
+    <linearGradient id="darkBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a2e2a"/>
+      <stop offset="100%" stop-color="#0f1f1c"/>
+    </linearGradient>
+    <linearGradient id="cardGreenGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3330"/>
+      <stop offset="70%" stop-color="#1e3330"/>
+      <stop offset="100%" stop-color="#1a3a2a"/>
+    </linearGradient>
+    <linearGradient id="evolveGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3330"/>
+      <stop offset="60%" stop-color="#1e3330"/>
+      <stop offset="100%" stop-color="#1a4a2a"/>
+    </linearGradient>
+    <!-- Outer border gradient -->
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b8c9ba"/>
+      <stop offset="100%" stop-color="#a0b3a2"/>
+    </linearGradient>
+    <!-- Photo circle gradient border -->
+    <linearGradient id="photoBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a8c4ab"/>
+      <stop offset="100%" stop-color="#7db882"/>
+    </linearGradient>
+    <!-- Network node glow -->
+    <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3ecf6a" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#3ecf6a" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="photoClip1">
+      <circle cx="225" cy="240" r="72"/>
+    </clipPath>
+    <clipPath id="photoClip2">
+      <circle cx="225" cy="630" r="72"/>
+    </clipPath>
+    <!-- Diagram box styles -->
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <!-- ==================== OUTER BORDER ==================== -->
+  <rect x="0" y="0" width="1500" height="1000" rx="16" fill="#b8c9ba"/>
+  <rect x="4" y="4" width="1492" height="992" rx="14" fill="none" stroke="none"/>
+
+  <!-- ==================== LEFT COLUMN: Meet the Team ==================== -->
+  <rect x="4" y="4" width="446" height="992" rx="14" fill="url(#sageBg)"/>
+  <!-- Fix corner overlap -->
+  <rect x="18" y="4" width="432" height="992" fill="url(#sageBg)"/>
+
+  <!-- Title -->
+  <text x="225" y="72" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#1a1a1a">Meet the Team</text>
+
+  <!-- Ohad Kotler Photo Circle -->
+  <circle cx="225" cy="240" r="74" fill="none" stroke="url(#photoBorder)" stroke-width="2.5" data-placeholder="true"/>
+  <circle cx="225" cy="240" r="72" fill="#b8c9ba" data-placeholder="true"/>
+  <text x="225" y="248" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="600" fill="#7da882" data-placeholder="true">OK</text>
+
+  <!-- Ohad Kotler Name & Role -->
+  <text x="225" y="350" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="700" fill="#1a1a1a">Ohad Kotler</text>
+  <text x="225" y="378" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="500" fill="#3ecf6a">CEO Tweezr</text>
+
+  <!-- Kotler company logos (text placeholders) -->
+  <text x="80" y="428" text-anchor="middle" font-family="'Times New Roman', serif" font-size="22" font-weight="900" fill="#1a1a1a" data-placeholder="true">ING</text>
+  <!-- ING lion icon placeholder -->
+  <text x="108" y="428" font-family="serif" font-size="18" fill="#1a1a1a" data-placeholder="true">&#x1F981;</text>
+
+  <g transform="translate(210, 412)" data-placeholder="true">
+    <text x="0" y="16" font-family="'Georgia', serif" font-size="14" font-weight="400" fill="#1a1a1a">McKinsey</text>
+    <text x="0" y="28" font-family="'Georgia', serif" font-size="10" font-weight="400" fill="#1a1a1a">&amp; Company</text>
+  </g>
+
+  <circle cx="355" cy="420" r="18" fill="#1a1a1a" data-placeholder="true"/>
+  <text x="355" y="425" text-anchor="middle" font-family="'Georgia', serif" font-size="10" font-weight="700" fill="#ffffff" data-placeholder="true">INSEAD</text>
+
+  <!-- Ohad Zadok Photo Circle -->
+  <circle cx="225" cy="630" r="74" fill="none" stroke="url(#photoBorder)" stroke-width="2.5" data-placeholder="true"/>
+  <circle cx="225" cy="630" r="72" fill="#b8c9ba" data-placeholder="true"/>
+  <text x="225" y="638" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="600" fill="#7da882" data-placeholder="true">OZ</text>
+
+  <!-- Ohad Zadok Name & Role -->
+  <text x="225" y="740" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="24" font-weight="700" fill="#1a1a1a">Ohad Zadok</text>
+  <text x="225" y="768" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="500" fill="#3ecf6a">CTO Tweezr</text>
+
+  <!-- Zadok company logos (text placeholders) -->
+  <text x="85" y="818" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#1a1a1a" data-placeholder="true">intel.</text>
+  <text x="210" y="818" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#1a1a1a" data-placeholder="true">Alike</text>
+  <text x="340" y="818" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#1a1a1a" data-placeholder="true">ever·c</text>
+
+  <!-- ==================== MIDDLE COLUMN: Approaches ==================== -->
+  <rect x="450" y="4" width="550" height="992" fill="url(#midBg)"/>
+
+  <!-- Header -->
+  <text x="475" y="60" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#1a1a1a">Rapid, precise legacy</text>
+  <text x="475" y="96" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#1a1a1a">changes for immediate ROI</text>
+
+  <!-- ===== Card 1: Replace with a new system ===== -->
+  <rect x="475" y="125" width="500" height="260" rx="12" fill="#1e3330"/>
+
+  <!-- Card 1 Diagram: LEGACY → NEW -->
+  <g transform="translate(505, 150)">
+    <!-- Legacy boxes cluster -->
+    <rect x="0" y="10" width="55" height="45" rx="4" fill="none" stroke="#5a7a75" stroke-width="1.5"/>
+    <rect x="10" y="0" width="55" height="45" rx="4" fill="none" stroke="#5a7a75" stroke-width="1.5"/>
+    <rect x="20" y="15" width="55" height="45" rx="4" fill="none" stroke="#7ab8b0" stroke-width="1.5"/>
+    <text x="35" y="85" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="500" fill="#94a3b8" letter-spacing="0.15em">LEGACY</text>
+
+    <!-- Arrow -->
+    <polygon points="110,32 120,25 120,39" fill="#5a7a75"/>
+
+    <!-- New boxes cluster -->
+    <rect x="140" y="5" width="55" height="50" rx="4" fill="none" stroke="#3ecf6a" stroke-width="1.5"/>
+    <rect x="155" y="0" width="55" height="50" rx="4" fill="none" stroke="#3ecf6a" stroke-width="1.5"/>
+    <rect x="170" y="10" width="55" height="50" rx="4" fill="none" stroke="#3ecf6a" stroke-width="1.5" opacity="0.6"/>
+    <text x="180" y="85" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="500" fill="#94a3b8" letter-spacing="0.15em">NEW</text>
+  </g>
+
+  <!-- Card 1 Text -->
+  <text x="505" y="280" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#ffffff">Replace with a new system</text>
+
+  <!-- Card 1 Logos row -->
+  <g transform="translate(505, 305)" data-placeholder="true">
+    <text x="0" y="12" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">⚙ Thought</text>
+    <text x="0" y="24" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#94a3b8">   Machine</text>
+    <text x="105" y="18" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#94a3b8">tuum.</text>
+    <text x="180" y="18" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#94a3b8">aws</text>
+    <text x="0" y="52" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="600" fill="#94a3b8">Infosys</text>
+    <text x="105" y="44" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="600" fill="#94a3b8">MECHANICAL</text>
+    <text x="105" y="56" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="600" fill="#94a3b8">ORCHARD</text>
+    <text x="210" y="52" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#94a3b8">accenture &gt;</text>
+  </g>
+
+  <!-- ===== Card 2: Build new layers on top ===== -->
+  <rect x="475" y="400" width="500" height="230" rx="12" fill="#1e3330"/>
+
+  <!-- Card 2 Diagram: Layered squares -->
+  <g transform="translate(640, 420)">
+    <text x="70" y="0" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="500" fill="#94a3b8" letter-spacing="0.15em">NEW</text>
+
+    <!-- Top diamond/layer (new) -->
+    <polygon points="70,15 140,50 70,85 0,50" fill="none" stroke="#3ecf6a" stroke-width="1.5"/>
+    <polygon points="70,22 130,50 70,78 10,50" fill="#3ecf6a" fill-opacity="0.08"/>
+
+    <!-- Bottom diamond/layer (legacy) -->
+    <polygon points="70,55 140,90 70,125 0,90" fill="none" stroke="#5a7a75" stroke-width="1.5"/>
+    <polygon points="70,62 130,90 70,118 10,90" fill="#5a7a75" fill-opacity="0.08"/>
+    <polygon points="70,75 140,110 70,145 0,110" fill="none" stroke="#5a7a75" stroke-width="1.5" opacity="0.5"/>
+
+    <text x="70" y="170" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="500" fill="#94a3b8" letter-spacing="0.15em">LEGACY</text>
+  </g>
+
+  <!-- Card 2 Text -->
+  <text x="505" y="568" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#ffffff">Build new layers on top</text>
+
+  <!-- Card 2 Logos -->
+  <g transform="translate(505, 590)" data-placeholder="true">
+    <text x="0" y="15" font-family="Inter, system-ui, sans-serif" font-size="14" fill="#94a3b8">✻ plumery</text>
+    <text x="150" y="15" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#94a3b8">Backbase</text>
+  </g>
+
+  <!-- ===== Card 3: Evolve legacy incrementally ===== -->
+  <rect x="475" y="645" width="500" height="240" rx="12" fill="url(#evolveGlow)"/>
+
+  <!-- Card 3 Diagram: Expanding blocks -->
+  <g transform="translate(580, 665)">
+    <text x="90" y="0" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="8" font-weight="500" fill="#94a3b8" letter-spacing="0.15em">N E W</text>
+    <!-- Dashed connection line -->
+    <line x1="90" y1="5" x2="170" y2="5" stroke="#5a7a75" stroke-width="1" stroke-dasharray="3,3"/>
+    <!-- Green circle indicator -->
+    <circle cx="175" cy="5" r="10" fill="#3ecf6a" fill-opacity="0.3"/>
+    <circle cx="175" cy="5" r="5" fill="#3ecf6a"/>
+    <text x="175" y="8" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="7" fill="#fff">$</text>
+
+    <!-- Expanding block diagram -->
+    <rect x="20" y="20" width="120" height="80" rx="6" fill="none" stroke="#3ecf6a" stroke-width="1.5"/>
+    <rect x="30" y="30" width="100" height="60" rx="4" fill="#3ecf6a" fill-opacity="0.1" stroke="#3ecf6a" stroke-width="1" opacity="0.5"/>
+    <!-- Green glow line at bottom -->
+    <line x1="60" y1="100" x2="100" y2="100" stroke="#3ecf6a" stroke-width="2" opacity="0.8"/>
+    <circle cx="80" cy="100" r="3" fill="#3ecf6a" opacity="0.9"/>
+
+    <text x="80" y="130" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="500" fill="#94a3b8" letter-spacing="0.15em">LEGACY</text>
+  </g>
+
+  <!-- Card 3 Text -->
+  <text x="505" y="840" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="600" fill="#ffffff">Evolve legacy incrementally</text>
+
+  <!-- Card 3 tweezr logo -->
+  <g transform="translate(660, 860)">
+    <!-- Swoosh -->
+    <path d="M22,0 Q30,-6 38,0" fill="none" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="0" y="18" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="300" fill="#ffffff" letter-spacing="0.2em">tweezr</text>
+  </g>
+
+  <!-- ==================== RIGHT COLUMN: Value Prop ==================== -->
+  <rect x="1000" y="4" width="496" height="992" rx="14" fill="url(#darkBg)"/>
+  <!-- Fix corner overlap on left side -->
+  <rect x="1000" y="4" width="482" height="992" fill="url(#darkBg)"/>
+  <rect x="1000" y="18" width="496" height="964" rx="14" fill="url(#darkBg)"/>
+
+  <!-- tweezr logo -->
+  <g transform="translate(1170, 45)">
+    <path d="M40,0 Q52,-8 64,0" fill="none" stroke="#ffffff" stroke-width="2"/>
+    <text x="0" y="24" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="300" fill="#ffffff" letter-spacing="0.3em">tweezr</text>
+  </g>
+
+  <!-- Legacy Blockers heading -->
+  <text x="1248" y="140" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="30" font-weight="800" fill="#ffffff">Legacy Blockers</text>
+
+  <!-- Green arrow down -->
+  <line x1="1248" y1="160" x2="1248" y2="195" stroke="#3ecf6a" stroke-width="3"/>
+  <polygon points="1240,190 1248,205 1256,190" fill="#3ecf6a"/>
+
+  <!-- Competitive Edge heading -->
+  <text x="1248" y="240" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="30" font-weight="800" fill="#ffffff">Competitive Edge</text>
+
+  <!-- Subtitle -->
+  <text x="1248" y="280" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="400" fill="#94a3b8">Knowledge modernization</text>
+  <text x="1248" y="302" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="400" fill="#94a3b8">instead of code modernization</text>
+
+  <!-- ===== Network Graph Visualization ===== -->
+  <g transform="translate(1020, 330)" opacity="0.85">
+    <!-- Connection lines -->
+    <line x1="120" y1="60" x2="200" y2="40" stroke="#3ecf6a" stroke-width="0.8" opacity="0.4"/>
+    <line x1="120" y1="60" x2="80" y2="120" stroke="#3ecf6a" stroke-width="0.8" opacity="0.4"/>
+    <line x1="200" y1="40" x2="280" y2="80" stroke="#5a7a75" stroke-width="0.8" opacity="0.4"/>
+    <line x1="200" y1="40" x2="160" y2="120" stroke="#5a7a75" stroke-width="0.8" opacity="0.4"/>
+    <line x1="80" y1="120" x2="160" y2="120" stroke="#3ecf6a" stroke-width="0.8" opacity="0.3"/>
+    <line x1="280" y1="80" x2="350" y2="60" stroke="#5a7a75" stroke-width="0.6" opacity="0.3"/>
+    <line x1="280" y1="80" x2="320" y2="140" stroke="#5a7a75" stroke-width="0.6" opacity="0.3"/>
+    <line x1="160" y1="120" x2="240" y2="150" stroke="#5a7a75" stroke-width="0.6" opacity="0.3"/>
+    <line x1="40" y1="80" x2="120" y2="60" stroke="#3ecf6a" stroke-width="0.6" opacity="0.3"/>
+    <line x1="40" y1="80" x2="80" y2="120" stroke="#5a7a75" stroke-width="0.6" opacity="0.3"/>
+    <line x1="350" y1="60" x2="400" y2="100" stroke="#5a7a75" stroke-width="0.5" opacity="0.2"/>
+    <line x1="240" y1="150" x2="320" y2="140" stroke="#5a7a75" stroke-width="0.5" opacity="0.2"/>
+    <line x1="120" y1="60" x2="160" y2="120" stroke="#3ecf6a" stroke-width="0.6" opacity="0.3"/>
+
+    <!-- Outer dim nodes -->
+    <circle cx="40" cy="80" r="4" fill="#3ecf6a" opacity="0.3"/>
+    <circle cx="350" cy="60" r="3" fill="#5a7a75" opacity="0.4"/>
+    <circle cx="400" cy="100" r="2.5" fill="#5a7a75" opacity="0.3"/>
+    <circle cx="320" cy="140" r="3.5" fill="#5a7a75" opacity="0.4"/>
+    <circle cx="240" cy="150" r="3" fill="#5a7a75" opacity="0.4"/>
+
+    <!-- Main nodes -->
+    <circle cx="120" cy="60" r="8" fill="#3ecf6a" opacity="0.7"/>
+    <circle cx="120" cy="60" r="4" fill="#3ecf6a"/>
+    <circle cx="200" cy="40" r="6" fill="#3ecf6a" opacity="0.5"/>
+    <circle cx="200" cy="40" r="3" fill="#3ecf6a"/>
+    <circle cx="80" cy="120" r="5" fill="#5a7a75" opacity="0.6"/>
+    <circle cx="160" cy="120" r="5" fill="#3ecf6a" opacity="0.5"/>
+    <circle cx="280" cy="80" r="6" fill="#5a7a75" opacity="0.5"/>
+    <circle cx="280" cy="80" r="3" fill="#5a7a75"/>
+  </g>
+
+  <!-- ===== Code Analysis UI Mockup ===== -->
+  <g transform="translate(1030, 520)" data-placeholder="true">
+    <rect x="0" y="0" width="440" height="450" rx="8" fill="#0d1a17" stroke="#2a4a44" stroke-width="1"/>
+
+    <!-- Task annotation callout -->
+    <rect x="10" y="15" width="200" height="44" rx="6" fill="#1a2e2a" stroke="#3a5a54" stroke-width="0.5"/>
+    <text x="20" y="32" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#94a3b8">Adjust PSD2 reporting for</text>
+    <text x="20" y="46" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#94a3b8">instant transfers</text>
+
+    <!-- File nodes -->
+    <g>
+      <!-- ACCTMAST.CPY -->
+      <rect x="240" y="60" width="100" height="22" rx="4" fill="#dc2626" fill-opacity="0.8"/>
+      <text x="252" y="75" font-family="monospace" font-size="8" fill="#fff">ACCTMAST.CPY</text>
+
+      <!-- ACCTSUMMARY.CSD -->
+      <rect x="180" y="105" width="110" height="22" rx="4" fill="#dc2626" fill-opacity="0.7"/>
+      <text x="190" y="120" font-family="monospace" font-size="8" fill="#fff">ACCTSUMMARY.CSD</text>
+
+      <!-- CARDDEMO.CSD -->
+      <rect x="270" y="145" width="100" height="22" rx="4" fill="#f59e0b" fill-opacity="0.7"/>
+      <text x="282" y="160" font-family="monospace" font-size="8" fill="#fff">CARDDEMO.CSD</text>
+
+      <!-- CUSTDATA.CPY -->
+      <rect x="160" y="195" width="100" height="22" rx="4" fill="#f59e0b" fill-opacity="0.6"/>
+      <text x="172" y="210" font-family="monospace" font-size="8" fill="#fff">CUSTDATA.CPY</text>
+
+      <!-- BATCHUPD.JCL -->
+      <rect x="130" y="260" width="100" height="22" rx="4" fill="#3ecf6a" fill-opacity="0.7"/>
+      <text x="142" y="275" font-family="monospace" font-size="8" fill="#fff">BATCHUPD.JCL</text>
+
+      <!-- Connection lines between nodes -->
+      <line x1="290" y1="82" x2="235" y2="105" stroke="#5a7a75" stroke-width="0.8" opacity="0.5"/>
+      <line x1="290" y1="82" x2="320" y2="145" stroke="#5a7a75" stroke-width="0.8" opacity="0.5"/>
+      <line x1="235" y1="127" x2="320" y2="145" stroke="#5a7a75" stroke-width="0.8" opacity="0.5"/>
+      <line x1="235" y1="127" x2="210" y2="195" stroke="#5a7a75" stroke-width="0.8" opacity="0.5"/>
+      <line x1="320" y1="167" x2="210" y2="195" stroke="#5a7a75" stroke-width="0.8" opacity="0.5"/>
+      <line x1="210" y1="217" x2="180" y2="260" stroke="#5a7a75" stroke-width="0.8" opacity="0.5"/>
+    </g>
+
+    <!-- Second annotation callout -->
+    <rect x="240" y="190" width="190" height="44" rx="6" fill="#1a2e2a" stroke="#3a5a54" stroke-width="0.5"/>
+    <text x="250" y="207" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#94a3b8">Add new KYC thresholds for</text>
+    <text x="250" y="221" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#94a3b8">high-risk clients</text>
+
+    <!-- Third annotation callout -->
+    <rect x="100" y="310" width="200" height="44" rx="6" fill="#1a2e2a" stroke="#3a5a54" stroke-width="0.5"/>
+    <text x="110" y="327" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#94a3b8">Include commission rules for new</text>
+    <text x="110" y="341" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#94a3b8">types of tied agents</text>
+
+    <!-- CARDDEMO.CSD panel on right -->
+    <rect x="300" y="245" width="130" height="16" rx="3" fill="#1a2e2a"/>
+    <text x="310" y="256" font-family="monospace" font-size="8" font-weight="600" fill="#ffffff">CARDDEMO.CSD</text>
+
+    <!-- Read/Write bars -->
+    <rect x="300" y="272" width="130" height="14" rx="3" fill="#1a2e2a" stroke="#2a4a44" stroke-width="0.5"/>
+    <text x="310" y="282" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#94a3b8">Read</text>
+    <rect x="340" y="275" width="60" height="7" rx="2" fill="#3ecf6a" fill-opacity="0.4"/>
+    <text x="410" y="282" font-family="Inter, system-ui, sans-serif" font-size="7" fill="#5a7a75">34 connections</text>
+
+    <!-- File list items -->
+    <g transform="translate(310, 294)">
+      <circle cx="5" cy="6" r="3" fill="#dc2626" opacity="0.7"/>
+      <text x="14" y="9" font-family="monospace" font-size="7" fill="#94a3b8">ACCTMAST.CPY</text>
+    </g>
+    <g transform="translate(310, 310)">
+      <circle cx="5" cy="6" r="3" fill="#f59e0b" opacity="0.7"/>
+      <text x="14" y="9" font-family="monospace" font-size="7" fill="#94a3b8">CARDDEMO.CSD</text>
+    </g>
+
+    <rect x="300" y="332" width="130" height="14" rx="3" fill="#1a2e2a" stroke="#2a4a44" stroke-width="0.5"/>
+    <text x="310" y="342" font-family="Inter, system-ui, sans-serif" font-size="8" fill="#94a3b8">Write</text>
+    <rect x="340" y="335" width="60" height="7" rx="2" fill="#3ecf6a" fill-opacity="0.4"/>
+    <text x="410" y="342" font-family="Inter, system-ui, sans-serif" font-size="7" fill="#5a7a75">14 connections</text>
+
+    <g transform="translate(310, 354)">
+      <circle cx="5" cy="6" r="3" fill="#f59e0b" opacity="0.7"/>
+      <text x="14" y="9" font-family="monospace" font-size="7" fill="#94a3b8">CUSTDATA.CPY</text>
+    </g>
+    <g transform="translate(310, 370)">
+      <circle cx="5" cy="6" r="3" fill="#3ecf6a" opacity="0.7"/>
+      <text x="14" y="9" font-family="monospace" font-size="7" fill="#94a3b8">BATCHUPD.JCL</text>
+    </g>
+  </g>
+</svg>
